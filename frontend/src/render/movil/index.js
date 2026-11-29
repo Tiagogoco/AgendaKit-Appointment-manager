@@ -10,6 +10,9 @@ import { FlujoPorPantallas } from './FlujoPorPantallas.jsx';
 import { HojaResumen } from './HojaResumen.jsx';
 import { ListaVertical } from './ListaVertical.jsx';
 import { TiraDias } from './TiraDias.jsx';
+import { AgendaPorDia } from './AgendaPorDia.jsx';
+import { HojaPantallaCompleta } from './HojaPantallaCompleta.jsx';
+import { TarjetasApiladas } from './TarjetasApiladas.jsx';
 
 // Catálogo Móvil: un componente por cada `componente` que producen las reglas de reglas/movil.js.
 export const catalogoMovil = {
@@ -25,4 +28,7 @@ export const catalogoMovil = {
   BotonSecundario,
   Aviso,
   PestanasInferiores,
+  TarjetasApiladas,
+  AgendaPorDia,
+  HojaPantallaCompleta,
 };

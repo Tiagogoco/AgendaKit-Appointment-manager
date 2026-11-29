@@ -8,7 +8,10 @@ import { FormularioColumnas } from './FormularioColumnas.jsx';
 import { PanelResumenLateral } from './PanelResumenLateral.jsx';
 import { RejillaChips } from './RejillaChips.jsx';
 import { RejillaTarjetas } from './RejillaTarjetas.jsx';
+import { Modal } from './Modal.jsx';
+import { RejillaSemana } from './RejillaSemana.jsx';
 import { StepperHorizontal } from './StepperHorizontal.jsx';
+import { TablaDatos } from './TablaDatos.jsx';
 
 // Catálogo Web: un componente por cada `componente` que producen las reglas de reglas/web.js.
 export const catalogoWeb = {
@@ -24,4 +27,7 @@ export const catalogoWeb = {
   BotonSecundario,
   Aviso,
   BarraLateral,
+  TablaDatos,
+  RejillaSemana,
+  Modal,
 };

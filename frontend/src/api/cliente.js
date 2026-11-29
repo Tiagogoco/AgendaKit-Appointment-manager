@@ -74,9 +74,24 @@ export async function peticion(ruta, opciones = {}) {
   }
 
   const texto = await respuesta.text();
-  const cuerpo = texto ? JSON.parse(texto) : null;
+  let cuerpo = null;
+  let legible = true;
+  if (texto) {
+    try {
+      cuerpo = JSON.parse(texto);
+    } catch {
+      legible = false;
+    }
+  }
 
-  if (!respuesta.ok) throw deCuerpoDeError(cuerpo, respuesta.status);
+  if (!respuesta.ok) throw deCuerpoDeError(legible ? cuerpo : null, respuesta.status);
+  if (!legible) {
+    throw new ErrorApi({
+      codigo: 'ERROR_INTERNO',
+      mensaje: 'El servidor respondió algo que no se pudo entender. Intenta de nuevo.',
+      estado: respuesta.status,
+    });
+  }
   return cuerpo;
 }
 

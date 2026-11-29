@@ -1,0 +1,12 @@
+stateDiagram-v2
+    [*] --> Publicado : carga GET /panel/modelo
+    Publicado --> Validando : cualquier cambio
+    Valido --> Validando : sigue editando
+    Invalido --> Validando : corrige
+    Validando --> Valido : sin errores
+    Validando --> Invalido : errores (C2)
+    Valido --> Publicando : "Publicar"
+    Publicando --> Publicado : 200
+    Publicando --> Invalido : 422 MODELO_INVALIDO
+    Publicando --> Conflicto : 409 VERSION_DESACTUALIZADA
+    Conflicto --> Publicado : "Recargar la última versión"

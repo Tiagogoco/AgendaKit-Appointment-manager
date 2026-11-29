@@ -37,12 +37,14 @@ function Control({
   opciones,
   ayuda,
   idPropio,
+  sinError = false,
   ...resto
 }) {
   const ruta = rutaDe(partes);
   const id = idPropio ?? idDeRuta(ruta);
   const valor = partes.reduce((o, p) => o?.[p], modelo);
-  const mensajes = errores[ruta] ?? [];
+  // Si dos controles editan la misma ruta (selector y código del color), el error se muestra en uno.
+  const mensajes = sinError ? [] : (errores[ruta] ?? []);
   const idAyuda = `${id}-ayuda`;
   const describe = [ayuda ? idAyuda : null, mensajes.length ? `${id}-error` : null]
     .filter(Boolean)
@@ -366,6 +368,7 @@ export function SeccionPresentacion(p) {
           partes={['presentacion', 'colorPrimario']}
           etiqueta="Color principal"
           tipo="color"
+          sinError
         />
         <Control
           {...p}

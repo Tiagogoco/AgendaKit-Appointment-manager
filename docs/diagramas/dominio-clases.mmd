@@ -1,0 +1,75 @@
+classDiagram
+    direction LR
+    class Negocio {
+        +Slug id
+        +String nombre
+        +TipoNegocio tipo
+        +String zonaHoraria
+        +String telefono
+    }
+    class BloqueHorario {
+        +Dia dia
+        +Hora inicio
+        +Hora fin
+    }
+    class Servicio {
+        +Slug id
+        +String nombre
+        +Int duracionMin
+        +Decimal precio
+    }
+    class Empleado {
+        +Slug id
+        +String nombre
+    }
+    class ReglasReserva {
+        +Int anticipacionMinHoras
+        +Int diasMaxAdelanto
+        +Int intervaloMin
+        +Bool permitirElegirEmpleado
+    }
+    class Cita {
+        +Instante inicio
+        +Instante fin
+        +EstadoCita estado
+        +String clienteNombre
+        +String clienteTelefono
+        +String clienteEmail
+    }
+    class EstadoCita {
+        <<enumeration>>
+        pendiente
+        confirmada
+        completada
+        cancelada
+    }
+    class Dia {
+        <<enumeration>>
+        lun
+        mar
+        mie
+        jue
+        vie
+        sab
+        dom
+    }
+    class TipoNegocio {
+        <<enumeration>>
+        barberia
+        consultorio
+        estetica
+        estudio
+        otro
+    }
+    Negocio "1" *-- "1..*" Servicio
+    Negocio "1" *-- "1..*" Empleado
+    Negocio "1" *-- "1..*" BloqueHorario : horario general
+    Negocio "1" *-- "1" ReglasReserva
+    Empleado "1" *-- "0..*" BloqueHorario : horario propio
+    Empleado "*" -- "1..*" Servicio : ofrece
+    Cita "*" --> "1" Servicio
+    Cita "*" --> "1" Empleado
+    Negocio "1" -- "0..*" Cita
+    Cita ..> EstadoCita
+    BloqueHorario ..> Dia
+    Negocio ..> TipoNegocio

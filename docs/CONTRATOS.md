@@ -33,6 +33,7 @@ Resumen de campos:
 | `servicios[]` | Servicio | Al menos 1 |
 | `servicios[].duracionMin` | int | > 0, múltiplo de 15 |
 | `servicios[].precio` | number | ≥ 0 |
+| `servicios[].descripcion` | string | Opcional |
 | `empleados[]` | Empleado | Al menos 1 |
 | `empleados[].servicios` | slug[] | Al menos 1, deben existir |
 | `empleados[].horario` | BloqueHorario[] | Puede estar vacío: hereda el horario general |
@@ -72,6 +73,7 @@ validarModelo(modelo) // → { valido: boolean, errores: ErrorModelo[] }
 - `regla`: nombre del invariante OCL de `PROYECTO.md` §4.2, o `schema` si el error viene del JSON Schema.
 - `mensaje`: en español, dice qué está mal y cómo corregirlo.
 - La función es **pura**: no lee base de datos ni red. Funciona igual en Node y en el navegador.
+- Si el modelo ni siquiera es un objeto, el error lleva `ruta: "(modelo)"` y el editor lo muestra como error general, sin campo asociado.
 
 ---
 
@@ -80,10 +82,15 @@ validarModelo(modelo) // → { valido: boolean, errores: ErrorModelo[] }
 Firma (en `modelado/transformaciones/aPIM.js`):
 
 ```js
-aPIM(modelo, contexto) // → NodoPIM (raíz: Flujo "Reservar")
+aPIM(modelo, contexto, opciones?) // → NodoPIM (raíz: Flujo "Reservar")
 ```
 
-`contexto` = `{ servicioId?, empleadoId?, fecha? }`, las elecciones actuales del usuario, para generar las opciones dependientes.
+`contexto` = `{ servicioId?, empleadoId?, fecha?, inicio?, cliente? }`, las elecciones actuales del usuario, para generar las opciones dependientes.
+
+- `empleadoId: null` significa "cualquiera disponible" (igual que en C5).
+- `inicio` es el horario elegido, en el formato de C5 (`2026-12-05T10:30:00-06:00`). `cliente` es `{ nombre?, telefono?, email? }`, lo capturado hasta el momento. Los dos se usan para el `Resumen` (hora y datos del cliente) y para calcular `Paso.completo` en "Horario" y "Tus datos".
+
+`opciones` = `{ ahora? }`: el instante de referencia para calcular `min` y `max` de `SeleccionFecha`. Por omisión es la hora actual; las pruebas lo fijan para que el resultado no dependa del día.
 
 Forma general:
 
@@ -261,4 +268,4 @@ Todas las respuestas 4xx y 5xx:
 - `mensaje`: en español y listo para mostrarse al usuario.
 - `detalles`: opcional (por ejemplo, la lista de errores C2 en `MODELO_INVALIDO`, o errores por campo en `DATOS_INVALIDOS`: `[{ "campo": "cliente.telefono", "mensaje": "…" }]`).
 
-Códigos: `CREDENCIALES_INVALIDAS`, `NO_AUTORIZADO`, `NEGOCIO_NO_ENCONTRADO`, `CITA_NO_ENCONTRADA`, `PARAMETROS_INVALIDOS`, `DATOS_INVALIDOS`, `HORARIO_OCUPADO`, `TRANSICION_INVALIDA`, `MODELO_INVALIDO`, `VERSION_DESACTUALIZADA`, `ERROR_INTERNO`.
+Códigos: `CREDENCIALES_INVALIDAS`, `NO_AUTORIZADO`, `NO_ENCONTRADO` (ruta de la API que no existe), `NEGOCIO_NO_ENCONTRADO`, `CITA_NO_ENCONTRADA`, `PARAMETROS_INVALIDOS`, `DATOS_INVALIDOS`, `HORARIO_OCUPADO`, `TRANSICION_INVALIDA`, `MODELO_INVALIDO`, `VERSION_DESACTUALIZADA`, `ERROR_INTERNO`.

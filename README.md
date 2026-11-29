@@ -117,10 +117,40 @@ npm run dev
 | `npm run dev` | Levanta backend y frontend juntos |
 | `npm run db:init` | Ejecuta `backend/src/db/esquema.sql` |
 | `npm run db:seed` | Crea usuarios de prueba y carga los modelos de `modelado/ejemplos/` |
-| `npm test` | Pruebas de `modelado` y `backend` |
+| `npm test` | Pruebas de `modelado` y `backend` (las de integración usan PostgreSQL, ver abajo) |
 | `npm run validar -- <archivo.json>` | Valida un modelo contra el metamodelo desde la terminal |
 
+Las pruebas de integración del backend necesitan PostgreSQL en marcha y usan una base **aparte** (por defecto `agendakit_test`, que se crea sola). Para usar otra, define `TEST_DATABASE_URL` en `backend/.env`. Esa base se borra y recrea en cada corrida, por eso solo se aceptan bases cuyo nombre contenga `test`. Los resultados y la matriz de trazabilidad están en [`docs/09-trazabilidad.md`](docs/09-trazabilidad.md).
+
 > Los scripts se crean en las tareas A-01 y B-01. Si algo de esta sección todavía no existe, revisen el estado de esas tareas.
+
+---
+
+## Ejecución en modo producción (local)
+
+El proyecto se demuestra en local (`npm run dev`); **no hay despliegue público**. Aun así, el backend puede correr en modo producción, por ejemplo para ensayar la demo con una sola URL: Node sirve la API (`/api`) y el frontend compilado (`frontend/dist`) desde el mismo servicio, así que todo queda en el mismo origen y el cliente del frontend, que llama a `/api`, funciona sin cambios.
+
+```bash
+npm run build
+NODE_ENV=production npm start
+```
+
+Con `NODE_ENV=production` el servidor valida la configuración y **se niega a arrancar** si `JWT_SECRET` es el valor de ejemplo o tiene menos de 32 caracteres. Genera uno y ponlo en `backend/.env`:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+```
+
+Variables de entorno (en `backend/.env`, ver `backend/.env.example`):
+
+| Variable | Obligatoria | Qué es |
+|---|---|---|
+| `NODE_ENV` | Para producción | `production`. Activa la validación de la configuración y sirve el frontend compilado. |
+| `DATABASE_URL` | Sí | Dirección de PostgreSQL. |
+| `JWT_SECRET` | Sí | En producción, mínimo 32 caracteres y distinto del valor de ejemplo. |
+| `PORT` | No | Por defecto 3001. |
+| `CORS_ORIGINS` | No | Solo si el frontend se sirve desde **otro** origen: orígenes permitidos separados por comas (`http://localhost:5173`, sin barra final). Sin definir, en producción no se permite ningún origen cruzado. |
+| `FRONTEND_DIST` | No | Carpeta del frontend compilado, si no está en `frontend/dist`. |
 
 ---
 

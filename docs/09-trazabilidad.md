@@ -73,7 +73,7 @@ Corre las pruebas de `modelado` (validador y transformaciones), de `backend` y d
 
 Los casos PV-01 a PV-07 y PV-10 se ejecutan **por la API** (esta sección). PV-08 y PV-09 son del Dev B y están en `docs/10-validacion.md` §10.1; la parte de interfaz de los demás está en §3.3.
 
-Resultado de la última ejecución (29 de noviembre de 2026, sobre `main` con las 26 PR fusionadas, en Node 20): **327 pruebas, 327 pasan**: 69 de `modelado` (30 del validador y 39 de las transformaciones), 235 de `backend` (58 de integración con base de datos) y 23 de `frontend`.
+Resultado de la última ejecución (29 de noviembre de 2026, sobre `main` con las 26 PR fusionadas y el cambio de C3 del #55, en Node 20): **335 pruebas, 335 pasan**: 77 de `modelado` (30 del validador y 47 de las transformaciones), 235 de `backend` (58 de integración con base de datos) y 23 de `frontend`.
 
 | Caso | Qué se comprueba por la API | Pruebas (en `backend/test/integracion/` salvo que se indique) | Resultado |
 |---|---|---|---|

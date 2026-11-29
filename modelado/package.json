@@ -1,0 +1,15 @@
+{
+  "name": "@agendakit/modelado",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Metamodelo, validación y transformaciones compartidas entre backend y frontend",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./metamodelo/*": "./metamodelo/*",
+    "./validacion/*": "./validacion/*",
+    "./transformaciones/*": "./transformaciones/*",
+    "./ejemplos/*": "./ejemplos/*"
+  }
+}

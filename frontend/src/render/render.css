@@ -131,6 +131,7 @@
   min-height: var(--area-tactil);
   padding: 0 var(--espacio);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* --- Formulario --- */

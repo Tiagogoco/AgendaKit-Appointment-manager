@@ -20,11 +20,12 @@ export function AgendaPorDia({ props }) {
               type="button"
               className="selector-dia-boton"
               aria-pressed={dia === diaElegido}
-              aria-label={`${diaCorto(dia)}: ${cuantas} ${cuantas === 1 ? 'cita' : 'citas'}`}
               onClick={() => elegirDia(dia)}
             >
               <span>{diaCorto(dia)}</span>
-              <span className="selector-dia-cuenta">{cuantas}</span>
+              <span className="selector-dia-cuenta">
+                {cuantas} {cuantas === 1 ? 'cita' : 'citas'}
+              </span>
             </button>
           );
         })}

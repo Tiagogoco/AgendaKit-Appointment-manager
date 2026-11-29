@@ -1,0 +1,132 @@
+[
+  {
+    "paso": "movil: T1 carga",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "movil: T1 paso Servicio",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "movil: T1 paso Empleado",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "movil: T1 paso Horario",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "movil: T1 paso Tus datos con error",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "movil: T1 paso Confirmar",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "movil: T1 cita registrada",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "movil: T2 login",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "movil: T2 citas del día",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "movil: T2 confirmar cancelación",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "movil: T2 semana",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "movil: T3 editor",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "movil: T3 editor con error",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "web: T1 carga",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "web: T1 paso Servicio",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "web: T1 paso Empleado",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "web: T1 paso Horario",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "web: T1 paso Tus datos con error",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "web: T1 paso Confirmar",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "web: T1 cita registrada",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "web: T2 login",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "web: T2 citas del día",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "web: T2 confirmar cancelación",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "web: T2 semana",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "web: T3 editor",
+    "puntaje": 100,
+    "fallas": []
+  },
+  {
+    "paso": "web: T3 editor con error",
+    "puntaje": 100,
+    "fallas": []
+  }
+]

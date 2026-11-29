@@ -1,0 +1,61 @@
+{
+  "mobile": {
+    "lighthouse": "13.6.0",
+    "fecha": "2026-11-29T02:09:22.563Z",
+    "categorias": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100
+    },
+    "FCP_ms": 753,
+    "LCP_ms": 1698,
+    "TBT_ms": 0,
+    "CLS": 0,
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    }
+  },
+  "desktop": {
+    "lighthouse": "13.6.0",
+    "fecha": "2026-11-29T02:09:32.654Z",
+    "categorias": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100
+    },
+    "FCP_ms": 203,
+    "LCP_ms": 425,
+    "TBT_ms": 0,
+    "CLS": 0,
+    "throttling": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "requestLatencyMs": 0,
+      "downloadThroughputKbps": 0,
+      "uploadThroughputKbps": 0,
+      "cpuSlowdownMultiplier": 1
+    }
+  },
+  "mobile_corridas_extra": [
+    {
+      "FCP_ms": 753,
+      "LCP_ms": 1740,
+      "TTI_ms": 1740
+    },
+    {
+      "FCP_ms": 753,
+      "LCP_ms": 1740,
+      "TTI_ms": 1740
+    },
+    {
+      "FCP_ms": 754,
+      "LCP_ms": 754,
+      "TTI_ms": 754
+    }
+  ]
+}

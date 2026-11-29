@@ -52,7 +52,7 @@ export function PanelLayout() {
   return (
     <div className="panel" data-plataforma={plataforma}>
       {plataforma === 'web' ? barra : null}
-      <div className="panel-contenido">
+      <main className="panel-contenido">
         <header className="panel-cabecera">
           <p>{negocio.nombre}</p>
           <button type="button" className="boton boton-secundario" onClick={salir}>
@@ -60,7 +60,7 @@ export function PanelLayout() {
           </button>
         </header>
         <Outlet />
-      </div>
+      </main>
       {plataforma === 'movil' ? barra : null}
     </div>
   );

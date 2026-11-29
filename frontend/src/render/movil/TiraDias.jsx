@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { diaDeSemana, fechaHabil, fechaLarga, sumarDias } from '../flujo.js';
+import { alPresionarTecla, indiceTab } from '../comun/focoItinerante.js';
 import { useInteraccion } from '../interaccion.js';
 
 const ABREVIATURAS = {
@@ -25,6 +26,7 @@ export function TiraDias({ props }) {
   const elegida = valores[props.campo];
   const tira = useRef(null);
   const dias = diasEntre(props.min, props.max).filter((fecha) => fechaHabil(fecha, props));
+  const tabDe = indiceTab(dias, elegida);
 
   useEffect(() => {
     tira.current
@@ -37,14 +39,24 @@ export function TiraDias({ props }) {
       <p className="seleccion-etiqueta" id="tira-dias-etiqueta">
         {props.etiqueta}
       </p>
-      <div className="tira-dias-lista" ref={tira} role="group" aria-labelledby="tira-dias-etiqueta">
+      <div
+        className="tira-dias-lista"
+        ref={tira}
+        role="group"
+        aria-labelledby="tira-dias-etiqueta"
+        onKeyDown={(e) =>
+          alPresionarTecla(e, { ArrowLeft: -1, ArrowRight: 1, Home: 'inicio', End: 'fin' })
+        }
+      >
         {dias.map((fecha) => (
           <button
             key={fecha}
             type="button"
             className="tira-dia"
+            data-itinerante
+            tabIndex={tabDe(fecha)}
             aria-pressed={fecha === elegida}
-            aria-label={fechaLarga(fecha)}
+            title={fechaLarga(fecha)}
             onClick={() => cambiar(props.campo, fecha)}
           >
             <span className="tira-dia-semana">{ABREVIATURAS[diaDeSemana(fecha)]}</span>

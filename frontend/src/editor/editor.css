@@ -2,6 +2,7 @@
 
 .editor-barra {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
@@ -42,9 +43,15 @@
 }
 
 @media (max-width: 1279.98px) {
+  /* minmax(0, …): la vista previa no puede ensanchar la página; sus marcos se desplazan dentro. */
   .editor-zonas {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.editor-edicion,
+.vista-previa {
+  min-width: 0;
 }
 
 .pestanas {
@@ -135,6 +142,20 @@
 .campo input[readonly] {
   color: var(--color-texto-suave);
   border-style: dashed;
+}
+
+.seccion-editor .campo {
+  min-width: 0;
+}
+
+.seccion-editor .campo-error {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 479.98px) {
+  .fila-color {
+    grid-template-columns: 1fr;
+  }
 }
 
 .campo-ayuda {

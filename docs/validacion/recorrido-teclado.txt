@@ -1,0 +1,33 @@
+T1 web:
+  primer servicio: 2 Tab · foco visible: sí · "seleccion-servicio"
+  Continuar: 1 Tab · foco visible: sí · "Continuar"
+  empleado: 3 Tab · foco visible: sí · "seleccion-empleado"
+  Continuar: 2 Tab · foco visible: sí · "Continuar"
+  un día hábil: 5 Tab · foco visible: sí · "sábado 28 de noviembre"
+  Flecha derecha ×2 → miércoles 2 de diciembre
+  un horario: 1 Tab · foco visible: sí · "seleccion-horario"
+  Continuar: 2 Tab · foco visible: sí · "Continuar"
+  Nombre: 5 Tab · foco visible: sí · "cliente.nombre"
+  Continuar: 3 Tab · foco visible: sí · "Continuar"
+  Confirmar cita: 7 Tab · foco visible: sí · "Confirmar cita"
+  Resultado: ✓ Tu cita quedó registrada. Miércoles 2 de diciembre a las 10:00 con Luis.
+T1 movil:
+  primer servicio: 1 Tab · foco visible: sí · "seleccion-servicio"
+  Continuar: 1 Tab · foco visible: sí · "Continuar"
+  empleado: 2 Tab · foco visible: sí · "seleccion-empleado"
+  Continuar: 1 Tab · foco visible: sí · "Continuar"
+  un día hábil: 2 Tab · foco visible: sí · "sáb28nov"
+  Flecha derecha ×2 → miércoles 2 de diciembre
+  un horario: 1 Tab · foco visible: sí · "seleccion-horario"
+  Continuar: 1 Tab · foco visible: sí · "Continuar"
+  Nombre: 2 Tab · foco visible: sí · "cliente.nombre"
+  Continuar: 2 Tab · foco visible: sí · "Continuar"
+  Confirmar cita: 4 Tab · foco visible: sí · "Confirmar cita"
+  Resultado: ✓ Tu cita quedó registrada. Miércoles 2 de diciembre a las 10:00 con Luis.
+T2 web:
+  Correo: 4 Tab · foco visible: sí · ""
+  Confirmar una cita: 10 Tab · foco visible: sí · "Confirmar: Sofía Herrera, 09:30–10:00"
+  Cancelar una cita: 2 Tab · foco visible: sí · "Cancelar: Sofía Herrera, 09:30–10:00"
+  Al abrir la confirmación, el foco queda dentro del modal: sí
+  Escape cierra el modal sin cancelar: sí
+  Aviso tras confirmar con Enter: ✓ La cita de Sofía Herrera (09:30–10:00) quedó confirmada.

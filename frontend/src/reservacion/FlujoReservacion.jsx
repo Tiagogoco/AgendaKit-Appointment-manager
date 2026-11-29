@@ -18,11 +18,19 @@ const DEPENDIENTES = {
   fecha: ['inicio'],
 };
 
+// Contexto de C3 a partir de los valores capturados. Los campos del cliente se guardan con su
+// `props.campo` del PIM ("cliente.nombre"…) y aPIM los recibe agrupados en `cliente`.
 function contextoDe(valores) {
   const contexto = {};
-  for (const campo of ['servicioId', 'empleadoId', 'fecha']) {
+  for (const campo of ['servicioId', 'empleadoId', 'fecha', 'inicio']) {
     if (valores[campo] !== undefined) contexto[campo] = valores[campo];
   }
+  const cliente = {};
+  for (const campo of ['nombre', 'telefono', 'email']) {
+    const valor = valores[`cliente.${campo}`];
+    if (valor !== undefined) cliente[campo] = valor;
+  }
+  if (Object.keys(cliente).length) contexto.cliente = cliente;
   return contexto;
 }
 

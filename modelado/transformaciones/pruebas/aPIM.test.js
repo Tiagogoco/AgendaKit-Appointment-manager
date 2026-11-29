@@ -282,6 +282,14 @@ describe('aPIM con el modelo de la barbería', () => {
       { servicioId: 'completo' },
       { servicioId: 'corte', empleadoId: 'ana', fecha: '2026-12-05' },
       { servicioId: 'corte', empleadoId: null },
+      {
+        servicioId: 'corte',
+        empleadoId: 'luis',
+        fecha: '2026-12-05',
+        inicio: '2026-12-05T10:30:00-06:00',
+        cliente: { nombre: 'Mario López', telefono: '2221112233', email: 'mario@correo.mx' },
+      },
+      { servicioId: 'corte', fecha: '2026-12-05', cliente: { nombre: 'Mario' } },
     ];
     for (const contexto of contextos) {
       comprobarC3(aPIM(barberia, contexto, MEDIODIA));
@@ -295,6 +303,75 @@ describe('aPIM con el modelo de la barbería', () => {
     const primero = aPIM(modelo, contexto, MEDIODIA);
     assert.deepEqual(aPIM(modelo, contexto, MEDIODIA), primero);
     assert.deepEqual(modelo, barberia);
+  });
+});
+
+describe('aPIM con inicio y cliente en el contexto (C3)', () => {
+  const base = { servicioId: 'corte', empleadoId: 'luis', fecha: '2026-12-05' };
+  const inicio = '2026-12-05T10:30:00-06:00';
+  const cliente = { nombre: 'Mario López', telefono: '2221112233', email: 'mario@correo.mx' };
+
+  test('el resumen muestra la hora y los datos capturados', () => {
+    const pim = aPIM(barberia, { ...base, inicio, cliente }, MEDIODIA);
+    assert.deepEqual(buscar(pim, 'resumen').props.items, [
+      { etiqueta: 'Servicio', valor: 'Corte clásico' },
+      { etiqueta: 'Empleado', valor: 'Luis' },
+      { etiqueta: 'Fecha', valor: 'sábado 5 de diciembre' },
+      { etiqueta: 'Hora', valor: '10:30' },
+      { etiqueta: 'Nombre', valor: 'Mario López' },
+      { etiqueta: 'Teléfono', valor: '2221112233' },
+      { etiqueta: 'Correo', valor: 'mario@correo.mx' },
+    ]);
+  });
+
+  test('sin inicio ni cliente el resumen queda como antes', () => {
+    assert.deepEqual(
+      buscar(aPIM(barberia, base, MEDIODIA), 'resumen').props.items.map((i) => i.etiqueta),
+      ['Servicio', 'Empleado', 'Fecha']
+    );
+  });
+
+  test('"Horario" queda completo cuando hay un inicio en la fecha elegida', () => {
+    assert.equal(buscar(aPIM(barberia, base, MEDIODIA), 'paso-horario').props.completo, false);
+    assert.equal(
+      buscar(aPIM(barberia, { ...base, inicio }, MEDIODIA), 'paso-horario').props.completo,
+      true
+    );
+  });
+
+  test('un inicio de otro día, o sin servicio, se ignora', () => {
+    const otroDia = aPIM(barberia, { ...base, inicio: '2026-12-12T10:30:00-06:00' }, MEDIODIA);
+    assert.equal(buscar(otroDia, 'paso-horario').props.completo, false);
+    assert.ok(buscar(otroDia, 'resumen').props.items.every((i) => i.etiqueta !== 'Hora'));
+
+    const sinServicio = aPIM(barberia, { fecha: '2026-12-05', inicio }, MEDIODIA);
+    assert.equal(buscar(sinServicio, 'paso-horario').props.completo, false);
+  });
+
+  test('"Tus datos" queda completo con nombre y teléfono; el correo es opcional', () => {
+    const completo = (c) =>
+      buscar(aPIM(barberia, { ...base, cliente: c }, MEDIODIA), 'paso-datos').props.completo;
+    assert.equal(completo(undefined), false);
+    assert.equal(completo({ nombre: 'Mario' }), false);
+    assert.equal(completo({ nombre: '   ', telefono: '2221112233' }), false);
+    assert.equal(completo({ nombre: 'Mario', telefono: '2221112233' }), true);
+  });
+
+  test('un cliente parcial no rompe nada y solo muestra lo capturado', () => {
+    const pim = aPIM(barberia, { ...base, cliente: { nombre: ' Mario ', email: '' } }, MEDIODIA);
+    const items = buscar(pim, 'resumen').props.items;
+    assert.deepEqual(items.at(-1), { etiqueta: 'Nombre', valor: 'Mario' });
+    assert.ok(items.every((i) => !['Teléfono', 'Correo'].includes(i.etiqueta)));
+  });
+
+  test('"Confirmar" nunca queda completo: registra la cita, no captura un dato', () => {
+    const pim = aPIM(barberia, { ...base, inicio, cliente }, MEDIODIA);
+    assert.equal(buscar(pim, 'paso-confirmar').props.completo, false);
+  });
+
+  test('no modifica el contexto que recibe', () => {
+    const contexto = congelar(structuredClone({ ...base, inicio, cliente }));
+    assert.doesNotThrow(() => aPIM(barberia, contexto, MEDIODIA));
   });
 });
 

@@ -5,9 +5,11 @@ export async function verModelo(req, res) {
 }
 
 export async function verDisponibilidad(req, res) {
-  res.status(200).json(await consultarDisponibilidad(req.params.slug, req.query));
+  res
+    .status(200)
+    .json(await consultarDisponibilidad(req.params.slug, req.query, req.app.locals.reloj()));
 }
 
 export async function registrarCita(req, res) {
-  res.status(201).json(await crearCita(req.params.slug, req.body));
+  res.status(201).json(await crearCita(req.params.slug, req.body, req.app.locals.reloj()));
 }

@@ -117,8 +117,10 @@ npm run dev
 | `npm run dev` | Levanta backend y frontend juntos |
 | `npm run db:init` | Ejecuta `backend/src/db/esquema.sql` |
 | `npm run db:seed` | Crea usuarios de prueba y carga los modelos de `modelado/ejemplos/` |
-| `npm test` | Pruebas de `modelado` y `backend` |
+| `npm test` | Pruebas de `modelado` y `backend` (las de integración usan PostgreSQL, ver abajo) |
 | `npm run validar -- <archivo.json>` | Valida un modelo contra el metamodelo desde la terminal |
+
+Las pruebas de integración del backend necesitan PostgreSQL en marcha y usan una base **aparte** (por defecto `agendakit_test`, que se crea sola). Para usar otra, define `TEST_DATABASE_URL` en `backend/.env`. Esa base se borra y recrea en cada corrida, por eso solo se aceptan bases cuyo nombre contenga `test`. Los resultados y la matriz de trazabilidad están en [`docs/09-trazabilidad.md`](docs/09-trazabilidad.md).
 
 > Los scripts se crean en las tareas A-01 y B-01. Si algo de esta sección todavía no existe, revisen el estado de esas tareas.
 

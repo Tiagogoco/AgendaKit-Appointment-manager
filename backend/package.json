@@ -8,7 +8,8 @@
   "scripts": {
     "dev": "node --watch src/servidor.js",
     "start": "node src/servidor.js",
-    "test": "node --test"
+    "test": "node --test",
+    "pv05": "node scripts/pv05-concurrencia.js"
   },
   "dependencies": {
     "@agendakit/modelado": "*",

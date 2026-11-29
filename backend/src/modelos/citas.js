@@ -44,3 +44,35 @@ export async function insertarCita(cita) {
   );
   return rows[0];
 }
+
+const COLUMNAS_DE_CITA = `id, servicio_id, servicio_nombre, empleado_id, inicio, fin,
+  cliente_nombre, cliente_telefono, cliente_email, estado`;
+
+export async function listarDelNegocio(negocioId, desde, hasta) {
+  const { rows } = await consultar(
+    `SELECT ${COLUMNAS_DE_CITA}
+       FROM citas
+      WHERE negocio_id = $1 AND inicio >= $2 AND inicio < $3
+      ORDER BY inicio, id`,
+    [negocioId, desde, hasta]
+  );
+  return rows;
+}
+
+export async function buscarDelNegocio(id, negocioId) {
+  const { rows } = await consultar(
+    `SELECT ${COLUMNAS_DE_CITA} FROM citas WHERE id = $1 AND negocio_id = $2`,
+    [id, negocioId]
+  );
+  return rows[0] ?? null;
+}
+
+export async function cambiarEstado(id, negocioId, estadoActual, estadoNuevo) {
+  const { rows } = await consultar(
+    `UPDATE citas SET estado = $4
+      WHERE id = $1 AND negocio_id = $2 AND estado = $3
+      RETURNING ${COLUMNAS_DE_CITA}`,
+    [id, negocioId, estadoActual, estadoNuevo]
+  );
+  return rows[0] ?? null;
+}

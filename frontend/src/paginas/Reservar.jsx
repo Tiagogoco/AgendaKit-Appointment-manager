@@ -35,8 +35,8 @@ export function Reservar() {
           : 'Cargando el modelo del negocio…'}
       </p>
       <p className="nota">
-        El flujo de reservación se construye con la cadena aPIM → aPSM → Renderer en las tareas
-        B-03 a B-06.
+        El flujo de reservación se construye con la cadena aPIM → aPSM → Renderer en las tareas B-03
+        a B-06.
       </p>
     </main>
   );

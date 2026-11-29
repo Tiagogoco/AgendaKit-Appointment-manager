@@ -82,17 +82,12 @@ describe('aPSM web', () => {
   });
 
   test('un tipo PIM sin regla lanza "Sin regla web para <tipo>"', () => {
-    const lista = {
-      tipo: 'ListaDatos',
-      id: 'lista-citas',
-      etiqueta: 'Citas',
-      props: { columnas: [], acciones: [] },
-      hijos: [],
-    };
-    assert.throws(() => aPSM(lista, 'web'), { message: 'Sin regla web para ListaDatos' });
+    // "Mapa" no es un interactor de C3: ninguna plataforma tiene regla para él.
+    const mapa = { tipo: 'Mapa', id: 'mapa', etiqueta: 'Ubicación', props: {}, hijos: [] };
+    assert.throws(() => aPSM(mapa, 'web'), { message: 'Sin regla web para Mapa' });
 
-    const anidado = { ...pim, hijos: [...pim.hijos, lista] };
-    assert.throws(() => aPSM(anidado, 'web'), { message: 'Sin regla web para ListaDatos' });
+    const anidado = { ...pim, hijos: [...pim.hijos, mapa] };
+    assert.throws(() => aPSM(anidado, 'web'), { message: 'Sin regla web para Mapa' });
   });
 
   test('una plataforma desconocida lanza un error', () => {
@@ -136,14 +131,8 @@ describe('aPSM movil', () => {
   });
 
   test('un tipo PIM sin regla lanza "Sin regla movil para <tipo>"', () => {
-    const navegacion = {
-      tipo: 'Navegacion',
-      id: 'navegacion-panel',
-      etiqueta: 'Panel',
-      props: { items: [] },
-      hijos: [],
-    };
-    assert.throws(() => aPSM(navegacion, 'movil'), { message: 'Sin regla movil para Navegacion' });
+    const mapa = { tipo: 'Mapa', id: 'mapa', etiqueta: 'Ubicación', props: {}, hijos: [] };
+    assert.throws(() => aPSM(mapa, 'movil'), { message: 'Sin regla movil para Mapa' });
   });
 
   test('Web y Móvil preservan estructura, campos y acciones (§6.2)', () => {

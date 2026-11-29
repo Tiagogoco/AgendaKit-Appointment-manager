@@ -1,5 +1,6 @@
 import { Aviso } from '../comun/Aviso.jsx';
 import { Campo } from '../comun/Campo.jsx';
+import { BarraLateral } from '../comun/Navegacion.jsx';
 import { Paso } from '../comun/Paso.jsx';
 import { BotonFinalPaso, BotonSecundario } from './Botones.jsx';
 import { CalendarioMensual } from './CalendarioMensual.jsx';
@@ -22,4 +23,5 @@ export const catalogoWeb = {
   BotonFinalPaso,
   BotonSecundario,
   Aviso,
+  BarraLateral,
 };

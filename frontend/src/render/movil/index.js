@@ -1,5 +1,6 @@
 import { Aviso } from '../comun/Aviso.jsx';
 import { Campo } from '../comun/Campo.jsx';
+import { PestanasInferiores } from '../comun/Navegacion.jsx';
 import { Paso } from '../comun/Paso.jsx';
 import { BotonSecundario } from '../web/Botones.jsx';
 import { FormularioColumnas } from '../web/FormularioColumnas.jsx';
@@ -23,4 +24,5 @@ export const catalogoMovil = {
   BotonFijoInferior,
   BotonSecundario,
   Aviso,
+  PestanasInferiores,
 };

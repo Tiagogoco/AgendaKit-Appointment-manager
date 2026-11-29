@@ -55,6 +55,56 @@ const HORA_SIEMPRE_OCUPADA = '11:00';
 const ocupados = new Set();
 let ultimoId = 41;
 
+// Citas de ejemplo en la semana actual (lunes a domingo, hora de Ciudad de México), como el
+// seed de A-05. Se generan la primera vez que se piden y viven en memoria hasta recargar.
+const TRANSICIONES = {
+  pendiente: ['confirmada', 'cancelada'],
+  confirmada: ['completada', 'cancelada'],
+  completada: [],
+  cancelada: [],
+};
+const CITAS_EJEMPLO = [
+  [1, '10:00', 'corte', 'luis', 'Mario López', 'completada'],
+  [1, '12:30', 'barba', 'luis', 'Jorge Ruiz', 'cancelada'],
+  [2, '11:00', 'completo', 'luis', 'Pedro Sánchez', 'confirmada'],
+  [3, '10:00', 'corte', 'luis', 'Raúl Méndez', 'pendiente'],
+  [3, '17:15', 'barba', 'luis', 'Iván Cruz', 'confirmada'],
+  [4, '16:00', 'corte', 'luis', 'Diego Torres', 'pendiente'],
+  [5, '09:30', 'corte', 'ana', 'Sofía Herrera', 'pendiente'],
+  [5, '11:00', 'corte', 'ana', 'Carlos Vega', 'confirmada'],
+  [5, '15:00', 'completo', 'luis', 'Andrés Ortiz', 'pendiente'],
+];
+let citasMock = null;
+
+function hoyEnMexico() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date());
+}
+
+function citasDelMock() {
+  if (citasMock) return citasMock;
+  const hoy = hoyEnMexico();
+  const [anio, mes, dia] = hoy.split('-').map(Number);
+  const base = new Date(Date.UTC(anio, mes - 1, dia));
+  const lunes = new Date(base.getTime() - ((base.getUTCDay() + 6) % 7) * 86400000);
+  citasMock = CITAS_EJEMPLO.map(([desfase, hora, servicioId, empleadoId, nombre, estado], i) => {
+    const fecha = new Date(lunes.getTime() + desfase * 86400000).toISOString().slice(0, 10);
+    const inicio = `${fecha}T${hora}:00-06:00`;
+    const servicio = modeloBarberia.servicios.find((s) => s.id === servicioId);
+    const empleado = modeloBarberia.empleados.find((e) => e.id === empleadoId);
+    if (estado === 'pendiente' || estado === 'confirmada') ocupados.add(`${empleadoId}|${inicio}`);
+    return {
+      id: 30 + i,
+      estado,
+      inicio,
+      fin: sumarMinutos(inicio, servicio.duracionMin),
+      servicio: { id: servicio.id, nombre: servicio.nombre },
+      empleado: { id: empleado.id, nombre: empleado.nombre },
+      cliente: { nombre, telefono: `22211${String(10000 + i * 37).slice(-5)}`, email: null },
+    };
+  });
+  return citasMock;
+}
+
 function empleadosQueOfrecen(modelo, servicioId, empleadoId) {
   return modelo.empleados
     .filter((e) => e.servicios.includes(servicioId))
@@ -176,36 +226,42 @@ export function responderMock(ruta, opciones = {}, token = null) {
     }
     const empleado = modelo.empleados.find((e) => e.id === libres[0]);
     ocupados.add(`${empleado.id}|${cita.inicio}`);
-    return {
-      estado: 201,
-      cuerpo: {
-        id: ++ultimoId,
-        estado: 'pendiente',
-        inicio: cita.inicio,
-        fin: sumarMinutos(cita.inicio, servicio.duracionMin),
-        servicio: { id: servicio.id, nombre: servicio.nombre },
-        empleado: { id: empleado.id, nombre: empleado.nombre },
-      },
+    const creada = {
+      id: ++ultimoId,
+      estado: 'pendiente',
+      inicio: cita.inicio,
+      fin: sumarMinutos(cita.inicio, servicio.duracionMin),
+      servicio: { id: servicio.id, nombre: servicio.nombre },
+      empleado: { id: empleado.id, nombre: empleado.nombre },
     };
+    citasDelMock().push({ ...creada, cliente: cita.cliente });
+    return { estado: 201, cuerpo: creada };
   }
 
   if (metodo === 'GET' && camino === '/panel/citas') {
-    return {
-      estado: 200,
-      cuerpo: {
-        citas: [
-          {
-            id: 42,
-            estado: 'pendiente',
-            inicio: '2026-12-05T10:00:00-06:00',
-            fin: '2026-12-05T10:30:00-06:00',
-            servicio: { id: 'corte', nombre: 'Corte clásico' },
-            empleado: { id: 'luis', nombre: 'Luis' },
-            cliente: { nombre: 'Mario López', telefono: '2221112233', email: null },
-          },
-        ],
-      },
-    };
+    const desde = parametros.get('desde') ?? '0000-00-00';
+    const hasta = parametros.get('hasta') ?? '9999-99-99';
+    const citas = citasDelMock()
+      .filter((c) => c.inicio.slice(0, 10) >= desde && c.inicio.slice(0, 10) <= hasta)
+      .sort((a, b) => a.inicio.localeCompare(b.inicio));
+    return { estado: 200, cuerpo: { citas } };
+  }
+
+  if (metodo === 'PATCH' && /^\/panel\/citas\/\d+$/.test(camino)) {
+    const id = Number(camino.split('/').pop());
+    const cita = citasDelMock().find((c) => c.id === id);
+    if (!cita) return error(404, 'CITA_NO_ENCONTRADA', 'Esa cita ya no existe.');
+    const { estado } = opciones.body ? JSON.parse(opciones.body) : {};
+    if (!TRANSICIONES[cita.estado]?.includes(estado)) {
+      return error(
+        409,
+        'TRANSICION_INVALIDA',
+        `Una cita ${cita.estado} no puede pasar a ${estado ?? 'ese estado'}.`
+      );
+    }
+    cita.estado = estado;
+    if (estado === 'cancelada') ocupados.delete(`${cita.empleado.id}|${cita.inicio}`);
+    return { estado: 200, cuerpo: { ...cita } };
   }
 
   if (metodo === 'GET' && camino === '/panel/modelo') {

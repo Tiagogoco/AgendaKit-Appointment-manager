@@ -7,10 +7,12 @@
   "main": "src/servidor.js",
   "scripts": {
     "dev": "node --watch src/servidor.js",
-    "start": "node src/servidor.js"
+    "start": "node src/servidor.js",
+    "test": "node --test"
   },
   "dependencies": {
     "@agendakit/modelado": "*",
+    "bcrypt": "^6.0.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",

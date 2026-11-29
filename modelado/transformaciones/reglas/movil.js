@@ -28,6 +28,18 @@ export const reglasMovil = {
   Accion: (nodo, t) =>
     nodoPSM(nodo.props.prioridad === 'primaria' ? 'BotonFijoInferior' : 'BotonSecundario', nodo, t),
 
+  // R9: tarjetas apiladas. R12: la rejilla de 7 días no cabe en 360 px; se rediseña como
+  // agenda por día con selector de día, conservando la tarea "ver qué citas hay y atenderlas".
+  ListaDatos: (nodo, t) =>
+    nodoPSM(
+      nodo.props.columnas.some((c) => c.campo === 'dia') ? 'AgendaPorDia' : 'TarjetasApiladas',
+      nodo,
+      t
+    ),
+
+  // R11: hoja a pantalla completa.
+  Confirmacion: (nodo, t) => nodoPSM('HojaPantallaCompleta', nodo, t),
+
   // R10: barra de pestañas inferior.
   Navegacion: (nodo, t) => nodoPSM('PestanasInferiores', nodo, t),
 };

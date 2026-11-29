@@ -27,6 +27,18 @@ export const reglasWeb = {
   Accion: (nodo, t) =>
     nodoPSM(nodo.props.prioridad === 'primaria' ? 'BotonFinalPaso' : 'BotonSecundario', nodo, t),
 
+  // R9: tabla con columnas. R12: si la lista abarca varios días (columna "dia"), no se traduce:
+  // se reemplaza por una rejilla semana × horas.
+  ListaDatos: (nodo, t) =>
+    nodoPSM(
+      nodo.props.columnas.some((c) => c.campo === 'dia') ? 'RejillaSemana' : 'TablaDatos',
+      nodo,
+      t
+    ),
+
+  // R11: modal.
+  Confirmacion: (nodo, t) => nodoPSM('Modal', nodo, t),
+
   // R10: barra lateral.
   Navegacion: (nodo, t) => nodoPSM('BarraLateral', nodo, t),
 };

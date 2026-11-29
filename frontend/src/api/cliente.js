@@ -106,15 +106,25 @@ export async function peticion(ruta, opciones = {}) {
 
   const texto = await respuesta.text();
   let cuerpo = null;
-  try {
-    cuerpo = texto ? JSON.parse(texto) : null;
-  } catch {
-    // Una respuesta que no es JSON (por ejemplo, un 502 del proxy) se trata como error interno.
+  let legible = true;
+  if (texto) {
+    try {
+      cuerpo = JSON.parse(texto);
+    } catch {
+      legible = false;
+    }
   }
 
   if (!respuesta.ok) {
     alRechazarSesion(ruta, respuesta.status);
-    throw deCuerpoDeError(cuerpo, respuesta.status);
+    throw deCuerpoDeError(legible ? cuerpo : null, respuesta.status);
+  }
+  if (!legible) {
+    throw new ErrorApi({
+      codigo: 'ERROR_INTERNO',
+      mensaje: 'El servidor respondió algo que no se pudo entender. Intenta de nuevo.',
+      estado: respuesta.status,
+    });
   }
   return cuerpo;
 }

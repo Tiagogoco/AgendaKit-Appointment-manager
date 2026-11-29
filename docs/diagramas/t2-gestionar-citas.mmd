@@ -1,0 +1,20 @@
+flowchart TD
+    T2["Gestionar citas"]
+    A("Iniciar sesión")
+    B["Elegir vista"]
+    C["* Atender cita"]
+    T2 --> A
+    T2 -->|">>"| B
+    T2 -->|">>"| C
+    B --> B1("Ver día")
+    B -->|"[]"| B2("Ver semana")
+    C --> C1("Seleccionar cita")
+    C -->|">>"| C2["Elegir acción"]
+    C2 --> C21("Confirmar")
+    C2 -->|"[]"| C22("Cancelar")
+    C2 -->|"[]"| C23("Completar")
+    classDef usuario fill:#E0F2FE,stroke:#0369A1,color:#0C4A6E
+    classDef sistema fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef abstracta fill:#F3F4F6,stroke:#4B5563,color:#111827
+    class A,B1,B2,C1,C21,C22,C23 usuario
+    class T2,B,C,C2 abstracta

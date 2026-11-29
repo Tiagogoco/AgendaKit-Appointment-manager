@@ -42,7 +42,8 @@ Los interactores son el vocabulario del PIM. Cada nodo tiene la forma de C3: `{ 
 
 ```js
 aPIM(modelo, contexto, { ahora } = {}) // → Flujo "Reservar"
-// contexto = { servicioId?, empleadoId?, fecha? }   (empleadoId: null = "cualquiera disponible")
+// contexto = { servicioId?, empleadoId?, fecha?, inicio?, cliente? }   (empleadoId: null = "cualquiera disponible")
+// cliente  = { nombre?, telefono?, email? }   (lo capturado hasta el momento; puede venir incompleto)
 ```
 
 El tercer parámetro opcional fija el instante de referencia (por omisión, la hora actual), para que las pruebas que calculan fechas den siempre el mismo resultado.
@@ -59,7 +60,8 @@ El tercer parámetro opcional fija el instante de referencia (por omisión, la h
 | `horario` / `empleados[].horario` | `SeleccionFecha.diasHabiles` | Días del horario del empleado elegido, o del general si no tiene uno propio (RD-02). Con "cualquiera", la unión de los empleados que ofrecen el servicio |
 | — (fijo) | `SeleccionHorario` | `origen: "api-disponibilidad"`: las horas las calcula el backend (A-07) |
 | — (fijo) | `Formulario` con 3 `Campo` | `cliente.nombre` (texto, obligatorio, 100), `cliente.telefono` (teléfono, obligatorio, 10), `cliente.email` (email, opcional, 120) |
-| `contexto` | `Resumen.items` y `Paso.completo` | Lo que ya se eligió |
+| `contexto` | `Resumen.items` | Lo que ya se eligió, en orden: servicio, empleado, fecha, **hora** (de `inicio`) y los datos del cliente que se hayan capturado (**nombre**, **teléfono**, **correo**) |
+| `contexto` | `Paso.completo` | Servicio: hay un servicio válido. Empleado: hay un empleado que lo ofrece o "cualquiera". Horario: hay un `inicio` **en la fecha elegida**. Tus datos: hay nombre y teléfono (el correo es opcional). Confirmar: siempre `false` (ver §5.6) |
 
 ### PIM real que genera `aPIM`
 
@@ -142,7 +144,9 @@ Por eso, al elegir un servicio, el paso Empleado se recalcula con los empleados 
 - Pureza: no modifica el modelo ni el contexto.
 - El modelo del consultorio y la diferencia entre los dos negocios (PV-10).
 
-## 5.6 Limitaciones conocidas
+## 5.6 Decisiones y limitaciones
 
-- El `contexto` de C3 solo trae `servicioId`, `empleadoId` y `fecha`. Por eso el `Resumen` no muestra la hora elegida ni los datos del cliente, y `Paso.completo` siempre es `false` en Horario, Tus datos y Confirmar (la página lo calcula aparte con los valores capturados). Agregar `inicio` y `cliente` al `contexto` requiere un PR de contrato.
+- **`inicio` solo cuenta si cae en la fecha elegida** (y hay un servicio). Si el usuario cambia de día, una hora de otro día no aparece en el resumen ni marca "Horario" como completo.
+- **"Tus datos" se marca completo con nombre y teléfono escritos**, sin validar el formato. Que el teléfono tenga 10 dígitos lo valida la página al avanzar (`frontend/src/render/validacion.js`) y el backend al registrar: el PIM describe qué se capturó, no si es válido.
+- **"Confirmar" nunca queda `completo`.** No captura un dato: registra la cita. Cuando se registra, el flujo ya no muestra los pasos sino el `Mensaje` de éxito, así que no hay un estado en el que tenga sentido marcarlo.
 - El `Mensaje` de éxito lleva un texto genérico ("Tu cita quedó registrada."). El detalle con fecha, hora y empleado depende de la respuesta del servidor y lo agrega la página.

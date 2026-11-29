@@ -1,0 +1,66 @@
+classDiagram
+    direction LR
+    class ModeloNegocio {
+        metamodelo : String
+    }
+    class Negocio {
+        id : Slug
+        nombre : String
+        tipo : TipoNegocio
+        zonaHoraria : String
+        telefono : String
+    }
+    class BloqueHorario {
+        dia : Dia
+        inicio : Hora
+        fin : Hora
+    }
+    class Servicio {
+        id : Slug
+        nombre : String
+        duracionMin : Int
+        precio : Decimal
+        descripcion : String [0..1]
+    }
+    class Empleado {
+        id : Slug
+        nombre : String
+        servicios : Slug [1..*]
+    }
+    class Reglas {
+        anticipacionMinHoras : Int
+        diasMaxAdelanto : Int
+        intervaloMin : Int
+        permitirElegirEmpleado : Bool
+    }
+    class Presentacion {
+        colorPrimario : ColorHex
+        mensajeBienvenida : String [0..1]
+    }
+    class TipoNegocio {
+        <<enumeration>>
+        barberia
+        consultorio
+        estetica
+        estudio
+        otro
+    }
+    class Dia {
+        <<enumeration>>
+        lun
+        mar
+        mie
+        jue
+        vie
+        sab
+        dom
+    }
+    ModeloNegocio *-- "1" Negocio
+    ModeloNegocio *-- "1..*" BloqueHorario : horario
+    ModeloNegocio *-- "1..*" Servicio
+    ModeloNegocio *-- "1..*" Empleado
+    ModeloNegocio *-- "1" Reglas
+    ModeloNegocio *-- "1" Presentacion
+    Empleado *-- "0..*" BloqueHorario : horario
+    Negocio ..> TipoNegocio
+    BloqueHorario ..> Dia

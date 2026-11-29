@@ -126,34 +126,31 @@ Las pruebas de integración del backend necesitan PostgreSQL en marcha y usan un
 
 ---
 
-## Despliegue
+## Ejecución en modo producción (local)
 
-AgendaKit se despliega como **un solo servicio**: el backend de Node sirve la API (`/api`) y, en producción, también el frontend compilado (`frontend/dist`), con una base PostgreSQL gestionada. Así todo vive en el mismo origen: no hace falta CORS y el cliente del frontend, que llama a `/api`, funciona sin cambios.
+El proyecto se demuestra en local (`npm run dev`); **no hay despliegue público**. Aun así, el backend puede correr en modo producción, por ejemplo para ensayar la demo con una sola URL: Node sirve la API (`/api`) y el frontend compilado (`frontend/dist`) desde el mismo servicio, así que todo queda en el mismo origen y el cliente del frontend, que llama a `/api`, funciona sin cambios.
 
-| Paso | Comando o valor |
-|---|---|
-| Comando de compilación | `npm ci && npm run build` |
-| Comando de inicio | `npm start` |
-| Una sola vez, con la base ya creada | `npm run db:init` y, para la demo, `npm run db:seed` |
+```bash
+npm run build
+NODE_ENV=production npm start
+```
 
-Variables de entorno del servicio:
+Con `NODE_ENV=production` el servidor valida la configuración y **se niega a arrancar** si `JWT_SECRET` es el valor de ejemplo o tiene menos de 32 caracteres. Genera uno y ponlo en `backend/.env`:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+```
+
+Variables de entorno (en `backend/.env`, ver `backend/.env.example`):
 
 | Variable | Obligatoria | Qué es |
 |---|---|---|
-| `NODE_ENV` | Sí | `production`. Activa la validación de la configuración y sirve el frontend compilado. |
-| `DATABASE_URL` | Sí | Dirección de PostgreSQL. Si el proveedor exige SSL, usa la dirección con los parámetros que indique. |
-| `JWT_SECRET` | Sí | Mínimo 32 caracteres y distinto del valor de ejemplo. Si es débil, **el servidor se niega a arrancar**. Genéralo con `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`. |
-| `PORT` | No | Casi siempre lo define el proveedor. Por defecto 3001. |
-| `CORS_ORIGINS` | No | Solo si el frontend va en **otro** dominio: orígenes permitidos separados por comas (`https://app.example.com`, sin barra final). Si no se define, en producción no se permite ningún origen cruzado. |
+| `NODE_ENV` | Para producción | `production`. Activa la validación de la configuración y sirve el frontend compilado. |
+| `DATABASE_URL` | Sí | Dirección de PostgreSQL. |
+| `JWT_SECRET` | Sí | En producción, mínimo 32 caracteres y distinto del valor de ejemplo. |
+| `PORT` | No | Por defecto 3001. |
+| `CORS_ORIGINS` | No | Solo si el frontend se sirve desde **otro** origen: orígenes permitidos separados por comas (`http://localhost:5173`, sin barra final). Sin definir, en producción no se permite ningún origen cruzado. |
 | `FRONTEND_DIST` | No | Carpeta del frontend compilado, si no está en `frontend/dist`. |
-
-Notas:
-
-- El esquema usa la extensión `btree_gist` (`CREATE EXTENSION`). Comprueba que tu proveedor de PostgreSQL permita crearla.
-- Si el frontend se sirviera desde otro dominio (por ejemplo Vercel o Netlify), el cliente de `frontend/` tendría que llamar a la URL del backend en lugar de `/api` y habría que definir `CORS_ORIGINS`. Eso requiere un cambio en `frontend/`, que es del Dev B.
-- Cada vez que se cambia el modelo desde el editor, la página pública lo refleja sin volver a desplegar.
-
-**URLs públicas:** _por completar cuando se despliegue (tarea A-13)._
 
 ---
 

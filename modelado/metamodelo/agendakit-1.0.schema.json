@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agendakit:metamodelo:1.0",
+  "title": "AgendaKit 1.0",
+  "description": "Metamodelo del DSL de AgendaKit: describe un negocio de citas (PROYECTO.md §4.1, contrato C1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "metamodelo",
+    "negocio",
+    "horario",
+    "servicios",
+    "empleados",
+    "reglas",
+    "presentacion"
+  ],
+  "properties": {
+    "metamodelo": {
+      "description": "Versión del metamodelo. Siempre agendakit/1.0.",
+      "const": "agendakit/1.0"
+    },
+    "negocio": { "$ref": "#/$defs/Negocio" },
+    "horario": {
+      "description": "Horario general del negocio. Al menos un bloque.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/BloqueHorario" }
+    },
+    "servicios": {
+      "description": "Servicios que ofrece el negocio. Al menos uno.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/Servicio" }
+    },
+    "empleados": {
+      "description": "Empleados del negocio. Al menos uno.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/Empleado" }
+    },
+    "reglas": { "$ref": "#/$defs/Reglas" },
+    "presentacion": { "$ref": "#/$defs/Presentacion" }
+  },
+  "$defs": {
+    "Slug": {
+      "description": "Identificador corto en minúsculas, números y guiones.",
+      "type": "string",
+      "pattern": "^[a-z0-9-]{3,60}$"
+    },
+    "Hora": {
+      "description": "Hora del día en formato HH:MM de 24 horas.",
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+    },
+    "Dia": {
+      "description": "Día de la semana.",
+      "enum": ["lun", "mar", "mie", "jue", "vie", "sab", "dom"]
+    },
+    "TipoNegocio": {
+      "description": "Giro del negocio.",
+      "enum": ["barberia", "consultorio", "estetica", "estudio", "otro"]
+    },
+    "Negocio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "nombre", "tipo", "zonaHoraria", "telefono"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Slug" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "tipo": { "$ref": "#/$defs/TipoNegocio" },
+        "zonaHoraria": { "const": "America/Mexico_City" },
+        "telefono": { "type": "string", "pattern": "^[0-9]{10}$" }
+      }
+    },
+    "BloqueHorario": {
+      "description": "Intervalo de atención de un día. La regla inicio < fin la valida rangoValido (A-04).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dia", "inicio", "fin"],
+      "properties": {
+        "dia": { "$ref": "#/$defs/Dia" },
+        "inicio": { "$ref": "#/$defs/Hora" },
+        "fin": { "$ref": "#/$defs/Hora" }
+      }
+    },
+    "Servicio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "nombre", "duracionMin", "precio"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Slug" },
+        "nombre": { "type": "string" },
+        "duracionMin": {
+          "description": "Minutos. Mayor que 0 y múltiplo de 15.",
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "multipleOf": 15
+        },
+        "precio": { "type": "number", "minimum": 0 },
+        "descripcion": { "type": "string" }
+      }
+    },
+    "Empleado": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "nombre", "servicios", "horario"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Slug" },
+        "nombre": { "type": "string" },
+        "servicios": {
+          "description": "Ids de los servicios que ofrece. Al menos uno; que existan lo valida serviciosExisten (A-04).",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/Slug" }
+        },
+        "horario": {
+          "description": "Horario propio. Vacío significa que hereda el horario general.",
+          "type": "array",
+          "minItems": 0,
+          "items": { "$ref": "#/$defs/BloqueHorario" }
+        }
+      }
+    },
+    "Reglas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anticipacionMinHoras",
+        "diasMaxAdelanto",
+        "intervaloMin",
+        "permitirElegirEmpleado"
+      ],
+      "properties": {
+        "anticipacionMinHoras": { "type": "integer", "minimum": 0, "maximum": 72 },
+        "diasMaxAdelanto": { "type": "integer", "minimum": 1, "maximum": 90 },
+        "intervaloMin": { "enum": [15, 30, 60] },
+        "permitirElegirEmpleado": { "type": "boolean" }
+      }
+    },
+    "Presentacion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["colorPrimario"],
+      "properties": {
+        "colorPrimario": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "mensajeBienvenida": { "type": "string", "maxLength": 140 }
+      }
+    }
+  }
+}

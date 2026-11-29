@@ -77,7 +77,24 @@ function resolverContexto(modelo, contexto) {
     }
   }
 
-  return { servicio, ofrecen, empleado, empleadoElegido, fecha: contexto.fecha ?? null };
+  const fecha = contexto.fecha ?? null;
+  // C3: `inicio` es el horario elegido (formato de C5). Solo cuenta si cae en la fecha elegida:
+  // si el usuario cambió de día, una hora vieja no debe aparecer en el resumen.
+  const inicio =
+    servicio &&
+    fecha &&
+    typeof contexto.inicio === 'string' &&
+    contexto.inicio.startsWith(`${fecha}T`)
+      ? contexto.inicio
+      : null;
+  // C3: `cliente` es lo capturado hasta el momento; puede venir incompleto.
+  const cliente = {};
+  for (const campo of ['nombre', 'telefono', 'email']) {
+    const valor = contexto.cliente?.[campo];
+    if (typeof valor === 'string' && valor.trim()) cliente[campo] = valor.trim();
+  }
+
+  return { servicio, ofrecen, empleado, empleadoElegido, fecha, inicio, cliente };
 }
 
 function pasoServicio(modelo, elegido) {
@@ -141,7 +158,8 @@ function pasoHorario(modelo, elegido, ahora) {
   );
   const max = sumarDias(hoy, diasMaxAdelanto);
 
-  return nodo('Paso', 'paso-horario', 'Horario', { titulo: 'Horario', completo: false }, [
+  const completo = elegido.inicio !== null;
+  return nodo('Paso', 'paso-horario', 'Horario', { titulo: 'Horario', completo }, [
     nodo('SeleccionFecha', 'seleccion-fecha', '¿Qué día?', {
       campo: 'fecha',
       min,
@@ -155,8 +173,11 @@ function pasoHorario(modelo, elegido, ahora) {
   ]);
 }
 
-function pasoDatos() {
-  return nodo('Paso', 'paso-datos', 'Tus datos', { titulo: 'Tus datos', completo: false }, [
+function pasoDatos(elegido) {
+  // Completo cuando están los campos obligatorios (nombre y teléfono); el correo es opcional.
+  // Que el teléfono tenga 10 dígitos lo valida la página antes de avanzar y el backend al registrar.
+  const completo = Boolean(elegido.cliente.nombre && elegido.cliente.telefono);
+  return nodo('Paso', 'paso-datos', 'Tus datos', { titulo: 'Tus datos', completo }, [
     nodo('Formulario', 'formulario-datos', 'Tus datos', {}, [
       nodo('Campo', 'campo-nombre', 'Nombre', {
         campo: 'cliente.nombre',
@@ -190,7 +211,14 @@ function pasoConfirmar(modelo, elegido) {
     });
   }
   if (elegido.fecha) items.push({ etiqueta: 'Fecha', valor: fechaLarga(elegido.fecha) });
+  if (elegido.inicio) items.push({ etiqueta: 'Hora', valor: elegido.inicio.slice(11, 16) });
+  const { nombre, telefono, email } = elegido.cliente;
+  if (nombre) items.push({ etiqueta: 'Nombre', valor: nombre });
+  if (telefono) items.push({ etiqueta: 'Teléfono', valor: telefono });
+  if (email) items.push({ etiqueta: 'Correo', valor: email });
 
+  // "Confirmar" no captura un dato: registra la cita. Por eso nunca queda `completo`; al
+  // registrarse, el flujo termina en el Mensaje de éxito (docs/05-pim.md §5.6).
   return nodo('Paso', 'paso-confirmar', 'Confirmar', { titulo: 'Confirmar', completo: false }, [
     nodo('Resumen', 'resumen', 'Resumen de tu cita', { items }),
     nodo('Accion', 'accion-confirmar', 'Confirmar cita', {
@@ -204,8 +232,10 @@ function pasoConfirmar(modelo, elegido) {
  * Transforma un modelo de negocio válido (C1) en el árbol PIM del flujo de reservación (C3).
  *
  * @param {object} modelo Modelo de negocio ya validado.
- * @param {{ servicioId?: string, empleadoId?: string | null, fecha?: string }} [contexto]
- *   Elecciones actuales del usuario. `empleadoId: null` es "cualquiera disponible".
+ * @param {{ servicioId?: string, empleadoId?: string | null, fecha?: string, inicio?: string,
+ *   cliente?: { nombre?: string, telefono?: string, email?: string } }} [contexto]
+ *   Elecciones actuales del usuario (C3). `empleadoId: null` es "cualquiera disponible"; `inicio`
+ *   solo cuenta si cae en `fecha`, y `cliente` puede venir incompleto.
  * @param {{ ahora?: Date }} [opciones] Instante de referencia para calcular el rango de fechas.
  *   Por omisión, la hora actual; las pruebas lo fijan para que el resultado sea determinista.
  * @returns {object} Nodo raíz `Flujo` "Reservar".
@@ -215,7 +245,11 @@ export function aPIM(modelo, contexto = {}, { ahora = new Date() } = {}) {
 
   const pasos = [pasoServicio(modelo, elegido)];
   if (modelo.reglas.permitirElegirEmpleado) pasos.push(pasoEmpleado(elegido));
-  pasos.push(pasoHorario(modelo, elegido, ahora), pasoDatos(), pasoConfirmar(modelo, elegido));
+  pasos.push(
+    pasoHorario(modelo, elegido, ahora),
+    pasoDatos(elegido),
+    pasoConfirmar(modelo, elegido)
+  );
 
   return nodo('Flujo', 'flujo-reservar', 'Reservar', { titulo: 'Reservar' }, [
     ...pasos,

@@ -9,7 +9,9 @@ import { createContext, useContext } from 'react';
  * - pasoActual / irAPaso(indice): navegación del flujo.
  * - cargarHorarios({ servicioId, empleadoId, fecha }): promesa con la respuesta de disponibilidad (C5).
  * - ejecutarAccion(accion): ejecuta una `Accion` del PIM (por ejemplo, "confirmar-cita").
- * - enviando, errores (por campo), resultado: estado de la acción en curso.
+ * - validarPaso(paso): valida los datos de un paso antes de avanzar; devuelve true si son válidos.
+ * - recargaHorarios: contador que obliga a volver a consultar la disponibilidad.
+ * - enviando, errores (por campo), aviso (general), resultado: estado de la acción en curso.
  */
 export const Interaccion = createContext(null);
 export const Catalogo = createContext({});

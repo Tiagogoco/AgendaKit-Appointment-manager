@@ -1,0 +1,319 @@
+/* Login y layout del panel. Usa los tokens de estilos/base.css. */
+
+/* ---------- Login (referencia: tarjeta en dos columnas) ---------- */
+
+.login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 48px var(--espacio);
+}
+
+.login-tarjeta {
+  width: min(1040px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: 16px;
+  background: var(--color-fondo);
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra);
+}
+
+.login-arte {
+  position: relative;
+  min-height: 600px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px;
+  isolation: isolate;
+}
+
+.login-arte-fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.login-marca {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-texto);
+}
+
+.login-frase {
+  text-align: center;
+}
+
+.login-frase p {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  max-width: 18ch;
+  margin: 0 auto 28px;
+  min-height: 2.5em;
+}
+
+.login-puntos {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.login-punto {
+  /* Área táctil de 44 px con una barra visible de 4 px. */
+  min-height: var(--area-tactil);
+  width: 44px;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: linear-gradient(var(--color-texto-tenue), var(--color-texto-tenue)) center / 28px 4px
+    no-repeat;
+}
+
+.login-punto[aria-pressed='true'] {
+  background: linear-gradient(var(--color-texto), var(--color-texto)) center / 40px 4px no-repeat;
+}
+
+.login-formulario {
+  align-self: center;
+  padding: 40px clamp(16px, 5vw, 72px);
+}
+
+.login-formulario h1 {
+  font-size: 2.6rem;
+}
+
+.login-subtitulo {
+  color: var(--color-texto-suave);
+  margin: 0 0 40px;
+}
+
+.login-formulario form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-formulario .boton {
+  margin-top: 12px;
+}
+
+.login-aviso {
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio);
+  padding: 12px var(--espacio);
+  color: var(--color-texto-suave);
+  margin: 0 0 20px;
+}
+
+.campo-con-boton {
+  position: relative;
+  display: flex;
+}
+
+.campo-con-boton input {
+  flex: 1;
+  padding-right: 52px;
+}
+
+.boton-icono {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: var(--area-tactil);
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  border-radius: var(--radio);
+}
+
+.boton-icono:hover {
+  color: var(--color-texto);
+}
+
+@media (max-width: 767.98px) {
+  .login {
+    padding: 0;
+    place-items: stretch;
+  }
+
+  .login-tarjeta {
+    grid-template-columns: 1fr;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 12px;
+    gap: 0;
+  }
+
+  .login-arte {
+    min-height: 200px;
+    padding: 20px;
+  }
+
+  .login-frase p {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    min-height: 0;
+  }
+
+  .login-formulario {
+    padding: 28px 8px;
+  }
+
+  .login-formulario h1 {
+    font-size: 2rem;
+  }
+
+  .login-subtitulo {
+    margin-bottom: 28px;
+  }
+}
+
+/* ---------- Layout del panel ---------- */
+
+.panel {
+  max-width: 1200px;
+  margin: 48px auto;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px;
+  background: var(--color-fondo);
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra);
+  min-height: calc(100vh - 96px);
+}
+
+.panel-contenido {
+  padding: 24px 32px 32px;
+  min-width: 0;
+}
+
+.panel-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio);
+  margin-bottom: 24px;
+}
+
+.panel-cabecera p {
+  margin: 0;
+  color: var(--color-texto-suave);
+}
+
+/* R10 Web: barra lateral, con el mismo tratamiento que el panel izquierdo del login. */
+.barra-lateral {
+  background: var(--color-superficie);
+  border-radius: 12px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.barra-lateral-marca {
+  margin: 0 8px;
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.navegacion-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navegacion-enlace {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--area-tactil);
+  padding: 0 12px;
+  border-radius: var(--radio);
+  color: var(--color-texto-suave);
+  text-decoration: none;
+}
+
+.navegacion-enlace:hover {
+  background: var(--color-superficie-2);
+  color: var(--color-texto);
+}
+
+.navegacion-enlace[aria-current='page'] {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  box-shadow: inset 3px 0 0 var(--color-primario);
+  font-weight: 500;
+}
+
+/* R10 Móvil: barra de pestañas inferior. */
+.pestanas-inferiores {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: var(--color-fondo);
+  border-top: 1px solid var(--color-borde);
+}
+
+.pestanas-inferiores .navegacion-lista {
+  flex-direction: row;
+  gap: 0;
+}
+
+.pestanas-inferiores li {
+  flex: 1;
+}
+
+.pestanas-inferiores .navegacion-enlace {
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  font-size: 0.8rem;
+  border-radius: 0;
+}
+
+.pestanas-inferiores .navegacion-enlace[aria-current='page'] {
+  background: none;
+  box-shadow: inset 0 3px 0 var(--color-primario);
+}
+
+.navegacion-icono {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+@media (max-width: 767.98px) {
+  .panel {
+    margin: 0;
+    display: block;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  .panel-contenido {
+    padding: 20px var(--espacio) 96px;
+  }
+}

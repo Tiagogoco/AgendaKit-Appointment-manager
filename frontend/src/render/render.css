@@ -21,20 +21,29 @@
 
 .boton {
   border-radius: var(--radio);
-  padding: 0 calc(var(--espacio) * 1.25);
-  border: 2px solid var(--color-primario);
+  padding: 0 calc(var(--espacio) * 1.5);
+  border: 1px solid var(--color-primario);
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .boton-primario {
   background: var(--color-primario);
-  color: #fff;
+  color: var(--color-primario-texto);
 }
 
 .boton-secundario {
-  background: var(--color-fondo);
-  color: var(--color-primario);
+  background: transparent;
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde-fuerte);
+}
+
+.boton-secundario:not(:disabled):hover {
+  background: var(--color-superficie);
+}
+
+.boton-primario:not(:disabled):hover {
+  filter: brightness(1.08);
 }
 
 .boton:disabled {
@@ -79,10 +88,16 @@
 .chip {
   position: relative;
   display: flex;
-  border: 2px solid var(--color-borde);
+  border: 1px solid var(--color-borde-fuerte);
   border-radius: var(--radio);
   cursor: pointer;
-  background: var(--color-fondo);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+}
+
+.tarjeta:hover,
+.chip:hover {
+  border-color: var(--color-texto-suave);
 }
 
 .tarjeta input,
@@ -97,7 +112,8 @@
 .tarjeta:has(input:checked),
 .chip:has(input:checked) {
   border-color: var(--color-primario);
-  box-shadow: inset 0 0 0 2px var(--color-primario);
+  box-shadow: inset 0 0 0 1px var(--color-primario);
+  background: var(--color-superficie-2);
 }
 
 .tarjeta:has(input:checked) .tarjeta-titulo::before,
@@ -158,9 +174,29 @@
 }
 
 .campo input {
-  border: 1px solid var(--color-borde);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde-fuerte);
   border-radius: var(--radio);
-  padding: 0 12px;
+  padding: 0 14px;
+}
+
+.campo input::placeholder {
+  color: var(--color-texto-tenue);
+}
+
+.campo input:hover {
+  border-color: var(--color-texto-tenue);
+}
+
+.campo input:focus {
+  border-color: var(--color-texto-suave);
+  outline: none;
+}
+
+.campo input:focus-visible {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 2px;
 }
 
 .campo input[aria-invalid='true'] {
@@ -266,6 +302,7 @@
 }
 
 .stepper-boton {
+  font: inherit;
   width: 100%;
   display: flex;
   align-items: center;
@@ -280,7 +317,7 @@
 }
 
 .stepper-boton[aria-current='step'] {
-  color: var(--color-primario);
+  color: var(--color-texto);
   border-bottom-color: var(--color-primario);
   font-weight: 600;
 }
@@ -345,6 +382,7 @@
   border: 1px solid transparent;
   border-radius: var(--radio);
   background: none;
+  color: var(--color-texto);
   cursor: pointer;
 }
 
@@ -353,14 +391,14 @@
 }
 
 .calendario-dia:disabled {
-  color: var(--color-borde);
+  color: var(--color-texto-tenue);
   cursor: not-allowed;
   text-decoration: line-through;
 }
 
 .calendario-dia[aria-pressed='true'] {
   background: var(--color-primario);
-  color: #fff;
+  color: var(--color-primario-texto);
   font-weight: 700;
 }
 
@@ -449,16 +487,17 @@
   align-items: center;
   min-width: 64px;
   padding: 8px 4px;
-  border: 2px solid var(--color-borde);
+  border: 1px solid var(--color-borde-fuerte);
   border-radius: var(--radio);
-  background: var(--color-fondo);
+  background: var(--color-superficie);
+  color: var(--color-texto);
   cursor: pointer;
 }
 
 .tira-dia[aria-pressed='true'] {
   background: var(--color-primario);
   border-color: var(--color-primario);
-  color: #fff;
+  color: var(--color-primario-texto);
 }
 
 .tira-dia-numero {
@@ -485,7 +524,7 @@
   position: sticky;
   bottom: calc(var(--area-tactil) + var(--espacio) * 2);
   border-radius: 16px 16px 0 0;
-  box-shadow: 0 -4px 16px rgb(0 0 0 / 0.12);
+  box-shadow: 0 -8px 24px rgb(0 0 0 / 0.45);
   margin: var(--espacio) calc(var(--espacio) * -1) 0;
 }
 

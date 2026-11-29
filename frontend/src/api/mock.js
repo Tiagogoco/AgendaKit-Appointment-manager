@@ -49,6 +49,7 @@ function error(estado, codigo, mensaje, detalles = null) {
 // Horarios que ofrece el mock cada día. El de HORA_SIEMPRE_OCUPADA aparece libre pero al reservarlo
 // responde 409, para probar a mano el caso de PROYECTO.md §8.2 ("el horario se ocupó mientras el
 // cliente llenaba sus datos"). Las citas creadas quedan ocupadas en memoria hasta recargar la página.
+const TOKEN_MOCK = 'token-de-prueba';
 const HORAS_MOCK = ['10:00', '10:15', '11:00', '12:30'];
 const HORA_SIEMPRE_OCUPADA = '11:00';
 const ocupados = new Set();
@@ -99,7 +100,7 @@ function slugDe(ruta) {
   return ruta.match(/^\/n\/([^/?]+)/)?.[1];
 }
 
-export function responderMock(ruta, opciones = {}) {
+export function responderMock(ruta, opciones = {}, token = null) {
   const metodo = (opciones.method ?? 'GET').toUpperCase();
   const [camino, consulta] = ruta.split('?');
   const parametros = new URLSearchParams(consulta ?? '');
@@ -109,13 +110,23 @@ export function responderMock(ruta, opciones = {}) {
   }
 
   if (metodo === 'POST' && camino === '/auth/login') {
+    const { email, password } = opciones.body ? JSON.parse(opciones.body) : {};
+    // Mismo usuario de prueba que el seed de A-05 (README).
+    if (email?.trim().toLowerCase() !== 'dueno@elfilo.mx' || password !== 'demo1234') {
+      return error(401, 'CREDENCIALES_INVALIDAS', 'El correo o la contraseña no son correctos.');
+    }
     return {
       estado: 200,
       cuerpo: {
-        token: 'token-de-prueba',
+        token: TOKEN_MOCK,
         negocio: { slug: 'barberia-el-filo', nombre: 'Barbería El Filo' },
       },
     };
+  }
+
+  // C5: las rutas /panel exigen el token. Con otro token (o sin él) responde 401 NO_AUTORIZADO.
+  if (camino.startsWith('/panel') && token !== TOKEN_MOCK) {
+    return error(401, 'NO_AUTORIZADO', 'Tu sesión terminó. Vuelve a entrar.');
   }
 
   if (metodo === 'GET' && /^\/n\/[^/]+\/modelo$/.test(camino)) {

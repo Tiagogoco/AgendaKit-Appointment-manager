@@ -27,4 +27,7 @@ export const reglasMovil = {
   // R8: la acción primaria es un botón fijo abajo, a ancho completo.
   Accion: (nodo, t) =>
     nodoPSM(nodo.props.prioridad === 'primaria' ? 'BotonFijoInferior' : 'BotonSecundario', nodo, t),
+
+  // R10: barra de pestañas inferior.
+  Navegacion: (nodo, t) => nodoPSM('PestanasInferiores', nodo, t),
 };

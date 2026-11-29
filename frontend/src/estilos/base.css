@@ -1,16 +1,41 @@
+/*
+ * Tema de AgendaKit: neutral y oscuro, el mismo en todo el frontend.
+ * El layout toma como referencia una tarjeta grande sobre un fondo apagado, superficies
+ * rellenas sin borde y botones secundarios con contorno. Los colores son grises neutros;
+ * el único color lo pone el modelo de cada negocio (--color-primario, ajustado en estilos/color.js).
+ * Contrastes medidos con estilos/color.js (sobre --color-fondo / --color-superficie):
+ *   texto 15.5 / 13.2, texto suave 8.3 / 7.0, texto tenue 5.8 / 4.9 (AA para texto),
+ *   borde de controles (--color-borde-fuerte) 3.8 / 3.2 (WCAG 1.4.11 pide 3:1).
+ *   --color-borde es solo decorativo (separadores).
+ */
 :root {
-  --color-primario: #1f2937;
-  --color-texto: #111827;
-  --color-texto-suave: #4b5563;
-  --color-fondo: #ffffff;
-  --color-superficie: #f3f4f6;
-  --color-borde: #d1d5db;
-  --color-error: #b3261e;
-  --color-exito: #1b5e20;
+  color-scheme: dark;
+
+  --color-fondo-app: #2a2a2e;
+  --color-fondo: #1c1c1f;
+  --color-superficie: #29292d;
+  --color-superficie-2: #333338;
+  --color-borde: #3f3f46;
+  --color-borde-fuerte: #76767f;
+  --color-texto: #f4f4f5;
+  --color-texto-suave: #b4b4bb;
+  --color-texto-tenue: #9696a0;
+
+  /* Acento neutral de la aplicación; las páginas de un negocio lo reemplazan con su color. */
+  --color-primario: #e4e4e7;
+  --color-primario-texto: #18181b;
+
+  --color-error: #f87171;
+  --color-exito: #4ade80;
+  --color-aviso: #fbbf24;
+
   --radio: 8px;
+  --radio-grande: 16px;
   --espacio: 16px;
   --area-tactil: 44px;
-  --tipografia: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --sombra: 0 24px 64px rgb(0 0 0 / 0.45);
+  --tipografia:
+    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 *,
@@ -23,38 +48,85 @@ body {
   margin: 0;
   font-family: var(--tipografia);
   color: var(--color-texto);
-  background: var(--color-fondo);
+  background: var(--color-fondo-app);
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
+a {
+  color: var(--color-texto);
+  text-underline-offset: 3px;
+}
+
+/* La página es una tarjeta grande sobre el fondo, como en la referencia. */
 .pagina {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: calc(var(--espacio) * 2) var(--espacio);
+  max-width: 1040px;
+  margin: 48px auto;
+  padding: 40px 48px;
+  background: var(--color-fondo);
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra);
+}
+
+@media (max-width: 767.98px) {
+  .pagina {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px var(--espacio);
+    border-radius: 0;
+    box-shadow: none;
+  }
 }
 
 h1 {
-  color: var(--color-primario);
-  font-size: 1.75rem;
-  margin-top: 0;
+  color: var(--color-texto);
+  font-size: 2.25rem;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+
+h2,
+h3 {
+  letter-spacing: -0.01em;
+}
+
+.pagina-cabecera {
+  margin-bottom: 32px;
+}
+
+.pagina-cabecera p {
+  color: var(--color-texto-suave);
+  margin: 0;
 }
 
 .nota {
   color: var(--color-texto-suave);
   background: var(--color-superficie);
-  border-left: 4px solid var(--color-primario);
+  border-left: 3px solid var(--color-primario);
   border-radius: var(--radio);
   padding: var(--espacio);
 }
 
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
   min-height: var(--area-tactil);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-primario);
+  outline: 2px solid var(--color-primario);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

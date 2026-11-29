@@ -26,4 +26,7 @@ export const reglasWeb = {
   // R8: la acción primaria es un botón al final del paso.
   Accion: (nodo, t) =>
     nodoPSM(nodo.props.prioridad === 'primaria' ? 'BotonFinalPaso' : 'BotonSecundario', nodo, t),
+
+  // R10: barra lateral.
+  Navegacion: (nodo, t) => nodoPSM('BarraLateral', nodo, t),
 };

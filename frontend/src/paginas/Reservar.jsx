@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { obtenerModelo } from '../api/cliente.js';
+import { estiloDeColor } from '../estilos/color.js';
 import { FlujoReservacion } from '../reservacion/FlujoReservacion.jsx';
 
 // Página pública /n/:slug. La plataforma (Web o Móvil) la decide el ancho de la ventana.
@@ -37,7 +38,7 @@ export function Reservar() {
   }
 
   return (
-    <main className="pagina" style={{ '--color-primario': modelo.presentacion.colorPrimario }}>
+    <main className="pagina" style={estiloDeColor(modelo.presentacion.colorPrimario)}>
       <header className="pagina-cabecera">
         <h1>{modelo.negocio.nombre}</h1>
         {modelo.presentacion.mensajeBienvenida ? (

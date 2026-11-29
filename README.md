@@ -126,6 +126,34 @@ Las pruebas de integración del backend necesitan PostgreSQL en marcha y usan un
 
 ---
 
+## Ejecución en modo producción (local)
+
+El proyecto se demuestra en local (`npm run dev`); **no hay despliegue público**. Aun así, el backend puede correr en modo producción, por ejemplo para ensayar la demo con una sola URL: Node sirve la API (`/api`) y el frontend compilado (`frontend/dist`) desde el mismo servicio, así que todo queda en el mismo origen y el cliente del frontend, que llama a `/api`, funciona sin cambios.
+
+```bash
+npm run build
+NODE_ENV=production npm start
+```
+
+Con `NODE_ENV=production` el servidor valida la configuración y **se niega a arrancar** si `JWT_SECRET` es el valor de ejemplo o tiene menos de 32 caracteres. Genera uno y ponlo en `backend/.env`:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+```
+
+Variables de entorno (en `backend/.env`, ver `backend/.env.example`):
+
+| Variable | Obligatoria | Qué es |
+|---|---|---|
+| `NODE_ENV` | Para producción | `production`. Activa la validación de la configuración y sirve el frontend compilado. |
+| `DATABASE_URL` | Sí | Dirección de PostgreSQL. |
+| `JWT_SECRET` | Sí | En producción, mínimo 32 caracteres y distinto del valor de ejemplo. |
+| `PORT` | No | Por defecto 3001. |
+| `CORS_ORIGINS` | No | Solo si el frontend se sirve desde **otro** origen: orígenes permitidos separados por comas (`http://localhost:5173`, sin barra final). Sin definir, en producción no se permite ningún origen cruzado. |
+| `FRONTEND_DIST` | No | Carpeta del frontend compilado, si no está en `frontend/dist`. |
+
+---
+
 ## Alcance
 
 **Incluye:** página pública de reservación, panel del dueño, editor del modelo con vista previa Web/Móvil, login del dueño.

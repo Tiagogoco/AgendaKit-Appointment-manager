@@ -85,7 +85,7 @@ El resto del código no sabe qué es una barbería. Los dos defectos no afectan 
 ## 11.7 Trabajo futuro
 
 **Cerrar lo que quedó a medias**
-- Implementar el cambio de C3: que `aPIM` reciba `inicio` y `cliente` para que el resumen muestre la hora y los datos, y que `Paso.completo` se calcule en todos los pasos.
+- Implementar el cambio de C3 (issue #54): que `aPIM` reciba `inicio` y `cliente` para que el resumen muestre la hora y los datos, y que `Paso.completo` se calcule en "Horario" y "Tus datos".
 - Quitar el negocio por defecto de `App.jsx` y el respaldo de `PanelLayout.jsx` (11.4).
 
 **Lo que `PROYECTO.md` declaró fuera del alcance** (§0): notificaciones (correo, SMS, WhatsApp), pagos o anticipos, varias sucursales por negocio, registro e historial de clientes, citas recurrentes, listas de espera y días festivos, app nativa (el PSM Móvil es la misma app React) y más de una zona horaria.
@@ -110,7 +110,7 @@ El resto del código no sabe qué es una barbería. Los dos defectos no afectan 
 
 ## 11.8 Pendiente de la entrega
 
-- **Cambio de C3 sin implementar** (Dev B): `aPIM` y `FlujoReservacion.jsx` deben aceptar `inicio` y `cliente`, como ya dice `CONTRATOS.md`.
+- **Cambio de C3 sin implementar** (Dev B, issue #54): `aPIM` y `FlujoReservacion.jsx` deben aceptar `inicio` y `cliente`, como ya dice `CONTRATOS.md`.
 - **Issue #2:** redibujar los árboles de tareas en CTTE (o en la herramienta que pida el profesor) y la revisión del modelo de tareas por el Dev B.
 - **Issue #25:** la prueba de usabilidad.
 - **Decisiones abiertas de `PROYECTO.md` §14** que dependen del profesor: nombre definitivo del proyecto, formato de entrega de la documentación (PDF, Word o wiki) y herramienta de diagramas.

@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> Capturando
+    Capturando --> Capturando : dato inválido en el navegador (no avanza)
+    Capturando --> Validando : "Confirmar cita"
+    Validando --> Registrada : 201 (horario libre)
+    Validando --> Capturando : 422 DATOS_INVALIDOS
+    Validando --> EligiendoHorario : 409 HORARIO_OCUPADO
+    EligiendoHorario --> Capturando : elige otro horario y avanza
+    Registrada --> [*]

@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> Pendiente : cliente confirma (POST /citas → 201)
+    Pendiente --> Confirmada : dueño pulsa "Confirmar"
+    Pendiente --> Cancelada : dueño pulsa "Cancelar" y confirma
+    Confirmada --> Completada : dueño pulsa "Marcar atendida"
+    Confirmada --> Cancelada : dueño pulsa "Cancelar" y confirma
+    Completada --> [*]
+    Cancelada --> [*]

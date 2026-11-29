@@ -42,10 +42,10 @@ Cada regla produce un nodo C4 `{ componente, id, props, hijos }`: conserva el `i
 | R6 | `Campo` | `Campo`: `<label>` + `<input>` | `Campo`: `<label>` + `<input>` | **Conservar** | Implementada |
 | R7 | `Resumen` | `PanelResumenLateral`: panel lateral fijo | `HojaResumen`: hoja inferior colapsable | Transformar | Implementada |
 | R8 | `Accion` primaria | `BotonFinalPaso`: botón al final del paso | `BotonFijoInferior`: botón fijo abajo, ancho completo | Transformar | Implementada |
-| R9 | `ListaDatos` | Tabla con columnas | Tarjetas apiladas | Transformar | Pendiente (B-09) |
-| R10 | `Navegacion` | Barra lateral | Barra de pestañas inferior | Transformar | Pendiente (B-08) |
-| R11 | `Confirmacion` | Modal | Hoja a pantalla completa | Transformar | Pendiente (B-09) |
-| R12 | Vista semanal del panel | Rejilla semana × horas | **Sin equivalencia directa**: agenda por día con selector de día | **Reemplazar** (rediseño) | Pendiente (B-09) |
+| R9 | `ListaDatos` | `TablaDatos`: tabla con columnas | `TarjetasApiladas` | Transformar | Implementada (B-09) |
+| R10 | `Navegacion` | `BarraLateral` | `PestanasInferiores` | Transformar | Implementada (B-08) |
+| R11 | `Confirmacion` | `Modal` (`<dialog>`) | `HojaPantallaCompleta` | Transformar | Implementada (B-09) |
+| R12 | Vista semanal del panel (`ListaDatos` con columna `dia`) | `RejillaSemana`: rejilla semana × horas | `AgendaPorDia`: **sin equivalencia directa**, agenda por día con selector de día | **Reemplazar** (rediseño) | Implementada (B-09) |
 
 Reglas que **no** están en la tabla de `PROYECTO.md` §6.1 pero que necesita el PIM del flujo (`reglas/comun.js`, iguales en las dos plataformas):
 
@@ -55,11 +55,13 @@ Reglas que **no** están en la tabla de `PROYECTO.md` §6.1 pero que necesita el
 | `Mensaje` | `Aviso` | Conservar | Un aviso de éxito o error se comunica igual: texto + ícono + borde, no solo color (RNF-03). |
 | `Accion` secundaria | `BotonSecundario` | Conservar | R8 solo habla de la acción primaria. |
 
-**R12 es el caso sin equivalencia directa:** una rejilla de 7 días × horas no cabe en 360 px, así que no se traduce componente a componente. Se rediseña conservando la tarea ("ver qué citas hay y atenderlas"). Se implementa en B-09 y se documentará aquí con sus capturas.
+**R12 es el caso sin equivalencia directa:** una rejilla de 7 días × horas no cabe en 360 px, así que no se traduce componente a componente. Se rediseña conservando la tarea ("ver qué citas hay y atenderlas"): en Móvil hay un selector de los 7 días, con el número de citas de cada uno, y debajo las tarjetas del día elegido, con las mismas acciones.
+
+**Cómo sabe la regla que es la vista semanal**: `aPIMCitas({ vista: 'semana' })` produce un `ListaDatos` cuyas columnas incluyen `dia`. Una lista que abarca varios días es la vista semanal, y así no hace falta agregar a C3 una prop que no existe.
 
 ## 6.3 Capturas por regla
 
-Barbería El Filo con el mock de la API, a **1440 px** (Web) y **360 px** (Móvil). El mismo modelo y el mismo código de página: solo cambia el ancho de la ventana.
+Barbería El Filo con el mock de la API, a **1280 px** (Web) y **360 px** (Móvil), con el tema neutral oscuro de B-08. El mismo modelo y el mismo código de página: solo cambia el ancho de la ventana. Las capturas las toma un script de Puppeteer que recorre la app real.
 
 | Regla | Web (1440 px) | Móvil (360 px) |
 |---|---|---|
@@ -71,6 +73,10 @@ Barbería El Filo con el mock de la API, a **1440 px** (Web) y **360 px** (Móvi
 | **R6** `Campo` (se conserva) | ![R6 Web: label + input](diagramas/capturas/r6-web.png) | ![R6 Móvil: label + input](diagramas/capturas/r6-movil.png) |
 | **R7** `Resumen` | ![R7 Web: panel lateral](diagramas/capturas/r7-web.png) | ![R7 Móvil: hoja inferior](diagramas/capturas/r7-movil.png) |
 | **R8** `Accion` primaria | ![R8 Web: botón al final del paso](diagramas/capturas/r8-web.png) | ![R8 Móvil: botón fijo inferior](diagramas/capturas/r8-movil.png) |
+| **R9** `ListaDatos` (día) | ![R9 Web: tabla](diagramas/capturas/r9-web.png) | ![R9 Móvil: tarjetas apiladas](diagramas/capturas/r9-movil.png) |
+| **R10** `Navegacion` | ![R10 Web: barra lateral](diagramas/capturas/r10-web.png) | ![R10 Móvil: pestañas inferiores](diagramas/capturas/r10-movil.png) |
+| **R11** `Confirmacion` | ![R11 Web: modal](diagramas/capturas/r11-web.png) | ![R11 Móvil: hoja a pantalla completa](diagramas/capturas/r11-movil.png) |
+| **R12** vista semanal (reemplazo) | ![R12 Web: rejilla semana por horas](diagramas/capturas/r12-web.png) | ![R12 Móvil: agenda por día con selector de día](diagramas/capturas/r12-movil.png) |
 
 Qué hay que notar en cada par:
 
@@ -81,6 +87,10 @@ Qué hay que notar en cada par:
 - **R5:** en Móvil el teléfono es `type="tel"` y el correo `type="email"`, para que el celular muestre el teclado correcto.
 - **R7:** el contenido del resumen es idéntico; cambia dónde vive y que en Móvil se puede plegar.
 - **R8:** en Móvil el botón queda fijo abajo y al alcance del pulgar.
+- **R9:** las mismas columnas y los mismos botones por cita; en Móvil cada fila es una tarjeta con los botones a ancho completo.
+- **R10:** las mismas tres secciones; en Móvil la barra queda fija abajo con área táctil de 56 px.
+- **R11:** el mismo texto y las mismas dos acciones. En Web es un modal centrado; en Móvil ocupa toda la pantalla, con los botones abajo.
+- **R12:** en Web se ven los 7 días a la vez; en Móvil, uno a la vez, con el número de citas de cada día en el selector.
 
 ## 6.4 Qué se preserva (contra la pérdida semántica)
 
@@ -120,7 +130,7 @@ Un nodo PSM real, el mismo `SeleccionUnica` de empleado de §5.3, ya transformad
 
 ## 6.6 Pruebas
 
-`modelado/transformaciones/pruebas/aPSM.test.js` (12 pruebas):
+`modelado/transformaciones/pruebas/aPSM.test.js` (12 pruebas) y `aPIMPanel.test.js` (7 pruebas, R9–R12):
 
 - La tabla R1–R8 en Web y en Móvil, componente por componente.
 - Conformidad con C4 y que cada nodo PSM lleva la etiqueta y las `props` de su nodo PIM.

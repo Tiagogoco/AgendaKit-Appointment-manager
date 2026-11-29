@@ -59,7 +59,7 @@ function propsDeFecha(pim) {
  * Flujo de reservación de un negocio: modelo → aPIM → aPSM → Renderer.
  * `plataforma` ("web" | "movil") la fuerza; si falta, se decide por el ancho de la ventana.
  */
-export function FlujoReservacion({ modelo, slug, plataforma: forzada }) {
+export function FlujoReservacion({ modelo, slug, plataforma: forzada, vistaPrevia = false }) {
   const plataforma = usePlataforma(forzada);
   const [valores, setValores] = useState({});
   const [pasoActual, setPasoActual] = useState(0);
@@ -169,7 +169,8 @@ export function FlujoReservacion({ modelo, slug, plataforma: forzada }) {
       cargarHorarios,
       recargaHorarios,
       validarPaso,
-      ejecutarAccion,
+      // En la vista previa del editor no se reservan citas: el botón queda deshabilitado.
+      ejecutarAccion: vistaPrevia ? undefined : ejecutarAccion,
       errores,
       aviso,
       enviando,
@@ -183,6 +184,7 @@ export function FlujoReservacion({ modelo, slug, plataforma: forzada }) {
       recargaHorarios,
       validarPaso,
       ejecutarAccion,
+      vistaPrevia,
       errores,
       aviso,
       enviando,

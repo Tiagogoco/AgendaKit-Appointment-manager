@@ -1,3 +1,5 @@
+import { validarModelo } from '@agendakit/modelado/validacion/validarModelo.js';
+
 const modeloBarberia = {
   metamodelo: 'agendakit/1.0',
   negocio: {
@@ -40,7 +42,9 @@ const modeloBarberia = {
   },
 };
 
-const modelos = { 'barberia-el-filo': modeloBarberia };
+const modelos = { 'barberia-el-filo': structuredClone(modeloBarberia) };
+let versionModelo = 1;
+let actualizadoEn = '2026-11-28T12:00:00-06:00';
 
 function error(estado, codigo, mensaje, detalles = null) {
   return { estado, cuerpo: { error: { codigo, mensaje, detalles } } };
@@ -184,7 +188,7 @@ export function responderMock(ruta, opciones = {}, token = null) {
     if (!modelo) {
       return error(404, 'NEGOCIO_NO_ENCONTRADO', 'No existe un negocio con esa dirección.');
     }
-    return { estado: 200, cuerpo: modelo };
+    return { estado: 200, cuerpo: structuredClone(modelo) };
   }
 
   if (metodo === 'GET' && /^\/n\/[^/]+\/disponibilidad$/.test(camino)) {
@@ -267,12 +271,46 @@ export function responderMock(ruta, opciones = {}, token = null) {
   if (metodo === 'GET' && camino === '/panel/modelo') {
     return {
       estado: 200,
-      cuerpo: { modelo: modeloBarberia, version: 1, actualizadoEn: '2026-11-28T12:00:00-06:00' },
+      cuerpo: {
+        modelo: structuredClone(modelos['barberia-el-filo']),
+        version: versionModelo,
+        actualizadoEn,
+      },
     };
   }
 
+  // A-11: valida con el mismo validarModelo, bloqueo optimista por versión y slug inmutable.
   if (metodo === 'PUT' && camino === '/panel/modelo') {
-    return { estado: 200, cuerpo: { version: 2 } };
+    const { modelo, version } = opciones.body ? JSON.parse(opciones.body) : {};
+    if (version !== versionModelo) {
+      return error(
+        409,
+        'VERSION_DESACTUALIZADA',
+        'Alguien publicó otra versión del modelo mientras editabas. Recarga para ver la última.'
+      );
+    }
+    const resultado = validarModelo(modelo);
+    if (!resultado.valido) {
+      return error(
+        422,
+        'MODELO_INVALIDO',
+        'El modelo tiene errores. Corrígelos antes de publicar.',
+        resultado.errores
+      );
+    }
+    if (modelo.negocio.id !== 'barberia-el-filo') {
+      return error(422, 'MODELO_INVALIDO', 'No se puede cambiar el identificador del negocio.', [
+        {
+          ruta: 'negocio.id',
+          regla: 'schema',
+          mensaje: 'El identificador es la dirección de tu página y no se puede cambiar.',
+        },
+      ]);
+    }
+    modelos['barberia-el-filo'] = structuredClone(modelo);
+    versionModelo += 1;
+    actualizadoEn = new Date().toISOString();
+    return { estado: 200, cuerpo: { version: versionModelo } };
   }
 
   return error(404, 'NO_ENCONTRADO', `El mock no conoce la ruta ${metodo} ${ruta}.`);

@@ -1,11 +1,14 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useCallback, useMemo, useState } from 'react';
 import { aPIM } from '@agendakit/modelado/transformaciones/aPIM.js';
 import { aPSM } from '@agendakit/modelado/transformaciones/aPSM.js';
-import { obtenerDisponibilidad, obtenerModelo } from '../api/cliente.js';
+import { obtenerDisponibilidad } from '../api/cliente.js';
+import { usePlataforma } from '../hooks/usePlataforma.js';
 import { RendererRaiz } from '../render/Renderer.jsx';
 import { fechaHabil, recorrer } from '../render/flujo.js';
+import { catalogoMovil } from '../render/movil/index.js';
 import { catalogoWeb } from '../render/web/index.js';
+
+const CATALOGOS = { web: catalogoWeb, movil: catalogoMovil };
 
 // Elecciones que dependen de otras: si cambia la de la izquierda, se borran las de la derecha.
 const DEPENDIENTES = {
@@ -30,28 +33,20 @@ function propsDeFecha(pim) {
   return props;
 }
 
-export function Reservar() {
-  const { slug } = useParams();
-  const [modelo, setModelo] = useState(null);
-  const [error, setError] = useState(null);
+/**
+ * Flujo de reservación de un negocio: modelo → aPIM → aPSM → Renderer.
+ * `plataforma` ("web" | "movil") la fuerza; si falta, se decide por el ancho de la ventana.
+ */
+export function FlujoReservacion({ modelo, slug, plataforma: forzada }) {
+  const plataforma = usePlataforma(forzada);
   const [valores, setValores] = useState({});
   const [pasoActual, setPasoActual] = useState(0);
 
-  useEffect(() => {
-    let vigente = true;
-    obtenerModelo(slug)
-      .then((datos) => vigente && setModelo(datos))
-      .catch((fallo) => vigente && setError(fallo));
-    return () => {
-      vigente = false;
-    };
-  }, [slug]);
-
   // La cadena del intérprete: modelo → PIM → PSM. Se vuelve a ejecutar en cada elección.
-  const psm = useMemo(() => {
-    if (!modelo) return null;
-    return aPSM(aPIM(modelo, contextoDe(valores)), 'web');
-  }, [modelo, valores]);
+  const psm = useMemo(
+    () => aPSM(aPIM(modelo, contextoDe(valores)), plataforma),
+    [modelo, valores, plataforma]
+  );
 
   const cambiar = useCallback(
     (campo, valor) => {
@@ -89,32 +84,9 @@ export function Reservar() {
     [valores, cambiar, pasoActual, cargarHorarios]
   );
 
-  if (error) {
-    return (
-      <main className="pagina">
-        <h1>Reservar</h1>
-        <p role="alert">{error.mensaje}</p>
-      </main>
-    );
-  }
-
-  if (!modelo) {
-    return (
-      <main className="pagina">
-        <p role="status">Cargando el modelo del negocio…</p>
-      </main>
-    );
-  }
-
   return (
-    <main className="pagina" style={{ '--color-primario': modelo.presentacion.colorPrimario }}>
-      <header className="pagina-cabecera">
-        <h1>{modelo.negocio.nombre}</h1>
-        {modelo.presentacion.mensajeBienvenida ? (
-          <p>{modelo.presentacion.mensajeBienvenida}</p>
-        ) : null}
-      </header>
-      <RendererRaiz nodo={psm} catalogo={catalogoWeb} interaccion={interaccion} />
-    </main>
+    <div className={`reservacion reservacion-${plataforma}`} data-plataforma={plataforma}>
+      <RendererRaiz nodo={psm} catalogo={CATALOGOS[plataforma]} interaccion={interaccion} />
+    </div>
   );
 }

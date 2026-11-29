@@ -1,4 +1,5 @@
 import { Renderer } from '../Renderer.jsx';
+import { AvisoGeneral } from '../comun/AvisoGeneral.jsx';
 import { useFlujo } from '../comun/useFlujo.js';
 
 // R1 Web: stepper horizontal con todos los pasos visibles.
@@ -42,6 +43,7 @@ export function StepperHorizontal({ nodo, props }) {
         })}
       </ol>
 
+      <AvisoGeneral aviso={flujo.aviso} />
       <Renderer nodo={flujo.paso} />
 
       <div className="flujo-navegacion">

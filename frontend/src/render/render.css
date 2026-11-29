@@ -510,3 +510,7 @@
 .boton-ancho {
   width: 100%;
 }
+
+.aviso-general {
+  margin-bottom: var(--espacio);
+}

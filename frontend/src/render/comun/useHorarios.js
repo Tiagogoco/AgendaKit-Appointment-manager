@@ -3,10 +3,12 @@ import { useInteraccion } from '../interaccion.js';
 
 /** Consulta la disponibilidad (origen "api-disponibilidad") cuando cambian servicio, empleado o fecha. */
 export function useHorarios() {
-  const { valores, cargarHorarios } = useInteraccion();
+  const { valores, cargarHorarios, recargaHorarios = 0 } = useInteraccion();
   const { servicioId, empleadoId, fecha } = valores;
   const [estado, setEstado] = useState({ clave: null, horarios: [], error: null });
-  const clave = servicioId && fecha ? `${servicioId}|${empleadoId ?? ''}|${fecha}` : null;
+  // recargaHorarios obliga a volver a consultar (por ejemplo, después de un 409 HORARIO_OCUPADO).
+  const clave =
+    servicioId && fecha ? `${servicioId}|${empleadoId ?? ''}|${fecha}|${recargaHorarios}` : null;
 
   useEffect(() => {
     if (!clave) return undefined;

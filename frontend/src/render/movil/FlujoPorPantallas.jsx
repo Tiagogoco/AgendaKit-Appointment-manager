@@ -1,4 +1,5 @@
 import { Renderer } from '../Renderer.jsx';
+import { AvisoGeneral } from '../comun/AvisoGeneral.jsx';
 import { useFlujo } from '../comun/useFlujo.js';
 
 // R1 Móvil: un paso por pantalla, con barra de progreso y botón "Atrás".
@@ -43,6 +44,7 @@ export function FlujoPorPantallas({ nodo, props }) {
         />
       </div>
 
+      <AvisoGeneral aviso={flujo.aviso} />
       <Renderer nodo={flujo.paso} />
 
       {flujo.esUltimo ? null : (

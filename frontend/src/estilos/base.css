@@ -1,0 +1,60 @@
+:root {
+  --color-primario: #1f2937;
+  --color-texto: #111827;
+  --color-texto-suave: #4b5563;
+  --color-fondo: #ffffff;
+  --color-superficie: #f3f4f6;
+  --color-borde: #d1d5db;
+  --color-error: #b3261e;
+  --color-exito: #1b5e20;
+  --radio: 8px;
+  --espacio: 16px;
+  --area-tactil: 44px;
+  --tipografia: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--tipografia);
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  line-height: 1.5;
+}
+
+.pagina {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: calc(var(--espacio) * 2) var(--espacio);
+}
+
+h1 {
+  color: var(--color-primario);
+  font-size: 1.75rem;
+  margin-top: 0;
+}
+
+.nota {
+  color: var(--color-texto-suave);
+  background: var(--color-superficie);
+  border-left: 4px solid var(--color-primario);
+  border-radius: var(--radio);
+  padding: var(--espacio);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  min-height: var(--area-tactil);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primario);
+  outline-offset: 2px;
+}

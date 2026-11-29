@@ -1,3 +1,4 @@
+import react from 'eslint-plugin-react';
 import globals from 'globals';
 
 export default [
@@ -12,6 +13,22 @@ export default [
       globals: { ...globals.node },
     },
     rules: {
+      'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      'no-undef': 'error',
+      eqeqeq: ['error', 'always'],
+      'no-var': 'error',
+      'prefer-const': 'error',
+    },
+  },
+  {
+    files: ['frontend/**/*.{js,jsx}'],
+    languageOptions: {
+      parserOptions: { ecmaFeatures: { jsx: true } },
+      globals: { ...globals.browser },
+    },
+    plugins: { react },
+    rules: {
+      'react/jsx-uses-vars': 'error',
       'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       'no-undef': 'error',
       eqeqeq: ['error', 'always'],

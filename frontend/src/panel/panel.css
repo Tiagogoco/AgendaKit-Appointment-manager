@@ -185,7 +185,7 @@
 /* ---------- Layout del panel ---------- */
 
 .panel {
-  max-width: 1200px;
+  max-width: 1360px;
   margin: 48px auto;
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);

@@ -1,0 +1,20 @@
+flowchart LR
+    Cliente(["Cliente"])
+    Dueno(["Dueño"])
+    Sistema(["Sistema AgendaKit"])
+    subgraph modulos["Módulos dentro del alcance"]
+        M1["M1 Página pública de reservación<br/>RF-01 a RF-04"]
+        M2["M2 Panel del dueño<br/>RF-06, RF-07"]
+        M3["M3 Editor del modelo<br/>RF-08, RF-10"]
+        M4["M4 Login<br/>RF-05"]
+    end
+    Cliente --> M1
+    Dueno --> M4
+    Dueno --> M2
+    Dueno --> M3
+    M3 -. "RF-09 valida el modelo" .-> Sistema
+    M1 -. "RF-11 impide empalmes" .-> Sistema
+    classDef actor fill:#E0F2FE,stroke:#0369A1,color:#0C4A6E
+    classDef modulo fill:#F3F4F6,stroke:#4B5563,color:#111827
+    class Cliente,Dueno,Sistema actor
+    class M1,M2,M3,M4 modulo

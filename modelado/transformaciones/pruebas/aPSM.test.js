@@ -111,3 +111,48 @@ describe('aPSM web', () => {
     assert.equal(buscar(psmConsultorio, 'paso-empleado'), null);
   });
 });
+
+describe('aPSM movil', () => {
+  const pim = aPIM(barberia, CONTEXTO, MEDIODIA);
+  const psm = aPSM(pim, 'movil');
+
+  test('aplica R1–R8 de PROYECTO.md §6.1', () => {
+    const esperado = {
+      'flujo-reservar': 'FlujoPorPantallas', // R1
+      'seleccion-servicio': 'ListaVertical', // R2
+      'seleccion-fecha': 'TiraDias', // R3
+      'seleccion-horario': 'ChipsDosColumnas', // R4
+      'formulario-datos': 'FormularioColumnas', // R5
+      'campo-telefono': 'Campo', // R6 (se conserva)
+      resumen: 'HojaResumen', // R7
+      'accion-confirmar': 'BotonFijoInferior', // R8
+    };
+    for (const [id, componente] of Object.entries(esperado)) {
+      assert.equal(buscar(psm, id).componente, componente, id);
+    }
+    assert.equal(buscar(psm, 'formulario-datos').props.columnas, 1);
+    assert.equal(buscar(psm, 'seleccion-horario').props.columnas, 2);
+    assert.equal(buscar(psm, 'seleccion-horario').props.areaTactilMin, 44);
+  });
+
+  test('un tipo PIM sin regla lanza "Sin regla movil para <tipo>"', () => {
+    const navegacion = {
+      tipo: 'Navegacion',
+      id: 'navegacion-panel',
+      etiqueta: 'Panel',
+      props: { items: [] },
+      hijos: [],
+    };
+    assert.throws(() => aPSM(navegacion, 'movil'), { message: 'Sin regla movil para Navegacion' });
+  });
+
+  test('Web y Móvil preservan estructura, campos y acciones (§6.2)', () => {
+    const web = aPSM(pim, 'web');
+    const resumen = (raiz) =>
+      lista(raiz).map((n) => [n.id, n.props.campo, n.props.obligatorio, n.props.accion]);
+    assert.deepEqual(resumen(psm), resumen(web));
+    for (const id of ['flujo-reservar', 'seleccion-servicio', 'seleccion-fecha', 'resumen']) {
+      assert.notEqual(buscar(psm, id).componente, buscar(web, id).componente, id);
+    }
+  });
+});

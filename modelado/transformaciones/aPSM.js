@@ -1,17 +1,19 @@
-// T_Web : PIM_UI → PSM_Web (PROYECTO.md §6, CONTRATOS.md C4).
+// T_Web : PIM_UI → PSM_Web y T_Movil : PIM_UI → PSM_Movil (PROYECTO.md §6, CONTRATOS.md C4).
 // Las reglas viven en un registro por plataforma: una función por tipo de interactor.
 
+import { reglasMovil } from './reglas/movil.js';
 import { reglasWeb } from './reglas/web.js';
 
 const REGISTRO = {
   web: reglasWeb,
+  movil: reglasMovil,
 };
 
 /**
  * Aplica las reglas de una plataforma a un árbol PIM.
  *
  * @param {object} nodoPIM Nodo raíz producido por `aPIM`.
- * @param {string} plataforma Nombre de la plataforma ("web").
+ * @param {string} plataforma "web" o "movil".
  * @param {Record<string, Function>} [reglas] Registro de reglas a usar; por omisión, el de la plataforma.
  * @returns {object} Árbol de nodos PSM (C4).
  */

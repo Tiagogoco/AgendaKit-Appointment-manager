@@ -4,6 +4,21 @@
 const DIAS = ['lun', 'mar', 'mie', 'jue', 'vie', 'sab', 'dom'];
 const MS_POR_DIA = 24 * 60 * 60 * 1000;
 const MS_POR_HORA = 60 * 60 * 1000;
+const NOMBRES_DIA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const NOMBRES_MES = [
+  'enero',
+  'febrero',
+  'marzo',
+  'abril',
+  'mayo',
+  'junio',
+  'julio',
+  'agosto',
+  'septiembre',
+  'octubre',
+  'noviembre',
+  'diciembre',
+];
 
 export const CUALQUIERA_DISPONIBLE = 'Cualquiera disponible';
 
@@ -28,6 +43,13 @@ function fechaEnZona(instante, zonaHoraria) {
 function sumarDias(fecha, dias) {
   const [anio, mes, dia] = fecha.split('-').map(Number);
   return new Date(Date.UTC(anio, mes - 1, dia) + dias * MS_POR_DIA).toISOString().slice(0, 10);
+}
+
+// "2026-12-05" → "sábado 5 de diciembre", para mostrarlo en el resumen.
+function fechaLarga(fecha) {
+  const [anio, mes, dia] = fecha.split('-').map(Number);
+  const instante = new Date(Date.UTC(anio, mes - 1, dia));
+  return `${NOMBRES_DIA[instante.getUTCDay()]} ${dia} de ${NOMBRES_MES[mes - 1]}`;
 }
 
 // RD-02: el horario de un empleado es el propio o, si está vacío, el general.
@@ -167,7 +189,7 @@ function pasoConfirmar(modelo, elegido) {
       valor: elegido.empleado ? elegido.empleado.nombre : CUALQUIERA_DISPONIBLE,
     });
   }
-  if (elegido.fecha) items.push({ etiqueta: 'Fecha', valor: elegido.fecha });
+  if (elegido.fecha) items.push({ etiqueta: 'Fecha', valor: fechaLarga(elegido.fecha) });
 
   return nodo('Paso', 'paso-confirmar', 'Confirmar', { titulo: 'Confirmar', completo: false }, [
     nodo('Resumen', 'resumen', 'Resumen de tu cita', { items }),

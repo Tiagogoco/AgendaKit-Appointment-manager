@@ -269,7 +269,7 @@ describe('aPIM con el modelo de la barbería', () => {
     assert.deepEqual(buscar(pim, 'resumen').props.items, [
       { etiqueta: 'Servicio', valor: 'Corte clásico' },
       { etiqueta: 'Empleado', valor: CUALQUIERA_DISPONIBLE },
-      { etiqueta: 'Fecha', valor: '2026-12-05' },
+      { etiqueta: 'Fecha', valor: 'sábado 5 de diciembre' },
     ]);
     const accion = buscar(pim, 'accion-confirmar');
     assert.equal(accion.etiqueta, 'Confirmar cita');

@@ -1,0 +1,25 @@
+import { Aviso } from '../comun/Aviso.jsx';
+import { Campo } from '../comun/Campo.jsx';
+import { Paso } from '../comun/Paso.jsx';
+import { BotonFinalPaso, BotonSecundario } from './Botones.jsx';
+import { CalendarioMensual } from './CalendarioMensual.jsx';
+import { FormularioColumnas } from './FormularioColumnas.jsx';
+import { PanelResumenLateral } from './PanelResumenLateral.jsx';
+import { RejillaChips } from './RejillaChips.jsx';
+import { RejillaTarjetas } from './RejillaTarjetas.jsx';
+import { StepperHorizontal } from './StepperHorizontal.jsx';
+
+// Catálogo Web: un componente por cada `componente` que producen las reglas de reglas/web.js.
+export const catalogoWeb = {
+  StepperHorizontal,
+  Paso,
+  RejillaTarjetas,
+  CalendarioMensual,
+  RejillaChips,
+  FormularioColumnas,
+  Campo,
+  PanelResumenLateral,
+  BotonFinalPaso,
+  BotonSecundario,
+  Aviso,
+};

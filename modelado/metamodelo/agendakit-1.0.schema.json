@@ -91,10 +91,9 @@
         "id": { "$ref": "#/$defs/Slug" },
         "nombre": { "type": "string" },
         "duracionMin": {
-          "description": "Minutos. Mayor que 0 y múltiplo de 15.",
+          "description": "Minutos. Entero mayor que 0. Que sea múltiplo de 15 lo valida duracionValida (A-04).",
           "type": "integer",
-          "exclusiveMinimum": 0,
-          "multipleOf": 15
+          "exclusiveMinimum": 0
         },
         "precio": { "type": "number", "minimum": 0 },
         "descripcion": { "type": "string" }

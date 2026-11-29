@@ -1,0 +1,33 @@
+flowchart TD
+    T1["Reservar cita"]
+    A["Elegir servicio"]
+    B["[ ] Elegir empleado"]
+    C["Elegir fecha y hora"]
+    D["Capturar datos"]
+    E("Revisar resumen")
+    F["Confirmar"]
+    T1 --> A
+    T1 -->|">>"| B
+    T1 -->|">>"| C
+    T1 -->|">>"| D
+    T1 -->|">>"| E
+    T1 -->|">>"| F
+    A --> A1("Consultar lista")
+    A -->|">>"| A2("Seleccionar servicio")
+    B --> B1("Seleccionar empleado")
+    B -->|"[]"| B2("Cualquiera disponible")
+    C --> C1("Seleccionar fecha")
+    C -->|">>"| C2{{"Consultar horarios (sistema)"}}
+    C -->|">>"| C3("Seleccionar hora")
+    D --> D1("Capturar nombre")
+    D -->|">>"| D2("Capturar teléfono")
+    D -->|">>"| D3("[ ] Capturar correo")
+    F --> F1{{"Validar disponibilidad (sistema)"}}
+    F -->|">>"| F2{{"Registrar cita (sistema)"}}
+    F -->|">>"| F3{{"Mostrar confirmación (sistema)"}}
+    classDef usuario fill:#E0F2FE,stroke:#0369A1,color:#0C4A6E
+    classDef sistema fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef abstracta fill:#F3F4F6,stroke:#4B5563,color:#111827
+    class A1,A2,B1,B2,C1,C3,D1,D2,D3,E usuario
+    class C2,F1,F2,F3 sistema
+    class T1,A,B,C,D,F abstracta

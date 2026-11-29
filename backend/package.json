@@ -7,13 +7,22 @@
   "main": "src/servidor.js",
   "scripts": {
     "dev": "node --watch src/servidor.js",
-    "start": "node src/servidor.js"
+    "start": "node src/servidor.js",
+    "test": "node --test --test-concurrency=1",
+    "pv05": "node scripts/pv05-concurrencia.js"
   },
   "dependencies": {
     "@agendakit/modelado": "*",
+    "bcrypt": "^6.0.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "luxon": "^3.7.2",
     "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
   }
 }

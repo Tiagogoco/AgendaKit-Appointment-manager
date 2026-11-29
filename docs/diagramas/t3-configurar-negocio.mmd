@@ -1,0 +1,25 @@
+flowchart TD
+    T3["Configurar negocio"]
+    A("Abrir editor")
+    B["* Editar elemento"]
+    C{{"Validar modelo (sistema)"}}
+    D["Revisar vista previa"]
+    E("Publicar")
+    T3 --> A
+    T3 -->|">>"| B
+    T3 -->|">>"| C
+    T3 -->|">>"| D
+    T3 -->|">>"| E
+    B --> B1("Servicios")
+    B -->|"[]"| B2("Empleados")
+    B -->|"[]"| B3("Horario")
+    B -->|"[]"| B4("Reglas")
+    B -->|"[]"| B5("Presentación")
+    D --> D1("Ver vista Web")
+    D -->|"[]"| D2("Ver vista Móvil")
+    classDef usuario fill:#E0F2FE,stroke:#0369A1,color:#0C4A6E
+    classDef sistema fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef abstracta fill:#F3F4F6,stroke:#4B5563,color:#111827
+    class A,B1,B2,B3,B4,B5,D1,D2,E usuario
+    class C sistema
+    class T3,B,D abstracta

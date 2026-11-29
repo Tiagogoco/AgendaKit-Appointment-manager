@@ -1,0 +1,20 @@
+flowchart LR
+    subgraph comun["Proceso común a todos los negocios"]
+        direction LR
+        P1["Elegir servicio"] --> P2["Elegir quién lo atiende"] --> P3["Elegir horario"] --> P4["Apartar la cita"]
+    end
+    subgraph variable["Datos que cambian por negocio"]
+        direction TB
+        V1["Servicios, duraciones y precios"]
+        V2["Empleados y qué servicios ofrecen"]
+        V3["Horarios y reglas de reserva"]
+        V4["Presentación (color y mensaje)"]
+    end
+    V1 -.-> P1
+    V2 -.-> P2
+    V3 -.-> P3
+    V4 -.-> P4
+    classDef comun fill:#E0F2FE,stroke:#0369A1,color:#0C4A6E
+    classDef variable fill:#FEF3C7,stroke:#B45309,color:#78350F
+    class P1,P2,P3,P4 comun
+    class V1,V2,V3,V4 variable

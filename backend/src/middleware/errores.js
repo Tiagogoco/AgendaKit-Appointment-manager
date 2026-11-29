@@ -30,6 +30,17 @@ export function manejadorDeErrores(error, req, res, _next) {
     return;
   }
 
+  if (error.type === 'entity.parse.failed') {
+    res.status(422).json({
+      error: {
+        codigo: 'DATOS_INVALIDOS',
+        mensaje: 'El cuerpo de la petición no es un JSON válido. Revisa que esté bien escrito.',
+        detalles: null,
+      },
+    });
+    return;
+  }
+
   console.error(error);
   res.status(500).json({
     error: {

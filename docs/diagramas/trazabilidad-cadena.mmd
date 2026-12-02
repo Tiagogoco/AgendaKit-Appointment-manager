@@ -1,0 +1,14 @@
+flowchart TB
+    RQ["<b>Requisito</b><br/>RF-01 … RF-11 · RNF-01 … RNF-05<br/>reglas del dominio RD<br/><i>Ej.: RF-02 Elegir empleado</i>"]
+    EL["<b>Elemento del modelo</b><br/>servicios[], reglas, horario,<br/>metamodelo, restricciones<br/><i>Ej.: reglas.permitirElegirEmpleado,<br/>empleados[].servicios</i>"]
+    IM["<b>Implementación</b><br/>modelado/ · backend/ · frontend/<br/><i>Ej.: aPIM.js (paso Empleado condicional),<br/>disponibilidad.js, reservas.js</i>"]
+    PR["<b>Prueba</b><br/>casos PV-01 … PV-10 y pruebas node:test<br/><i>Ej.: PV-02, PV-03, aPIM.test.js,<br/>disponibilidad.test.js</i>"]
+    RQ -->|"vive en"| EL -->|"lo implementa"| IM -->|"lo comprueba"| PR
+    classDef req fill:#F3F4F6,stroke:#4B5563,color:#111827
+    classDef mod fill:#E0F2FE,stroke:#0369A1,color:#0C4A6E
+    classDef imp fill:#DCFCE7,stroke:#15803D,color:#14532D
+    classDef pru fill:#FEF3C7,stroke:#B45309,color:#78350F
+    class RQ req
+    class EL mod
+    class IM imp
+    class PR pru

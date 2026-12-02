@@ -1,0 +1,24 @@
+flowchart TB
+    BD[("PostgreSQL<br/>negocios.modelo (JSONB)")]
+    V{{"validarModelo<br/>metamodelo + restricciones"}}
+    PIM{{"aPIM · T_PIM"}}
+    PSM{{"aPSM · T_Web / T_Movil"}}
+    R{{"Renderer<br/>catálogo Web o Móvil"}}
+    UI["Pantalla<br/>componentes React"]
+    CTX["contexto<br/>servicio, empleado, fecha,<br/>inicio, cliente"]
+    PLAT["plataforma<br/>&lt; 768 px = Móvil"]
+    BD -->|"GET /api/n/:slug/modelo"| V
+    V -->|"ModeloNegocio válido (C2)"| PIM
+    CTX --> PIM
+    PIM -->|"árbol PIM (C3)"| PSM
+    PLAT --> PSM
+    PSM -->|"árbol PSM (C4)"| R
+    R --> UI
+    UI -.->|"cada elección:<br/>cambiar(campo, valor)"| CTX
+    UI -.->|"la ventana<br/>cruza 768 px"| PLAT
+    classDef dato fill:#F3F4F6,stroke:#4B5563,color:#111827
+    classDef funcion fill:#E0F2FE,stroke:#0369A1,color:#0C4A6E
+    classDef pantalla fill:#FEF3C7,stroke:#B45309,color:#78350F
+    class BD,CTX,PLAT dato
+    class V,PIM,PSM,R funcion
+    class UI pantalla

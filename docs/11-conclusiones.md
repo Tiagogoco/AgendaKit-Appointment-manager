@@ -39,7 +39,7 @@ Conviene decirlo con claridad, porque "basado en modelos" no significa que todo 
 - **El metamodelo no genera nada.** Es un JSON Schema, no un metamodelo de EMF/Ecore: de él no se genera el editor, ni los formularios, ni código. Los formularios del editor (`frontend/src/editor/Formularios.jsx`) están escritos a mano, así que si el metamodelo cambia hay que actualizarlos a mano.
 - **El OCL no se ejecuta.** Las restricciones se documentan en OCL, pero se implementan a mano como 10 funciones de JavaScript, sin motor de OCL. Además hay una duplicación entre el esquema y esas funciones: `precioNoNegativo`, `intervaloValido`, `adelantoValido` y la parte `> 0` de `duracionValida` las rechaza antes el esquema, así que desde `validarModelo` nunca se disparan con su propio nombre (`docs/04-dsl.md` §2.1). Se dejaron por completitud y están probadas por separado.
 - **La lógica de negocio del servidor es código tradicional.** El cálculo de disponibilidad, la API y el esquema de la base de datos no se derivan del modelo; solo se alimentan de sus datos.
-- **Los diagramas y los documentos se dibujaron a mano.** Los árboles de tareas están en Mermaid, no en CTTE (issue #2), y la matriz de trazabilidad se escribió a mano y se verificó con scripts puntuales, sin una herramienta que la mantenga.
+- **Los diagramas y los documentos se dibujaron a mano.** Los árboles de tareas se generan en notación CTT con un script propio, no con la herramienta CTTE, y la matriz de trazabilidad se escribió a mano y se verificó con scripts puntuales, sin una herramienta que la mantenga.
 - **Parte de la validación fue manual.** Lighthouse, el rendimiento y el recorrido con teclado se corrieron a mano y con el mock (`docs/10-validacion.md` §10.7, problema 11). La prueba de usabilidad con compañeros **no se hizo** (§10.2).
 
 ---
@@ -75,7 +75,7 @@ El resto del código no sabe qué es una barbería. Los dos defectos no afectan 
 ## 11.6 Lo que dejó el proceso
 
 - **Los contratos primero permitieron trabajar en paralelo.** El frontend se construyó contra un mock con la forma de `CONTRATOS.md` y, cuando existió la API, funcionó con ella: al juntar todo, el login, el panel, el editor y la reserva funcionaron contra el backend real sin cambiar ningún formato. Los cuatro ajustes de contrato del PR #45 (C1, C2, C3 y C6) documentan lo que el código ya hacía, salvo el de C3, que se implementó después (issue #54, PR #55): hasta entonces el contrato iba por delante del código y el resumen de "Confirmar" no mostraba la hora ni los datos del cliente.
-- **Revisarse mutuamente encontró contradicciones entre documentos** que ningún compilador habría visto: `descripcion` estaba en `PROYECTO.md` §4.1 pero no en la tabla C1; el esquema y las restricciones OCL se duplicaban, y con el esquema primero el caso PV-07 habría reportado `schema` en vez de `duracionValida` (se resolvió quitando el múltiplo de 15 del esquema); y "horario propio del empleado" admitía dos lecturas (se implementó la misma en el backend y en `aPIM`: el empleado con horario propio solo atiende lo que lista). Esa última decisión no está en `PROYECTO.md` (RD-02 y §11.4 no la aclaran).
+- **Revisarse mutuamente encontró contradicciones entre documentos** que ningún compilador habría visto: `descripcion` estaba en el metamodelo del diseño inicial pero no en la tabla C1; el esquema y las restricciones OCL se duplicaban, y con el esquema primero el caso PV-07 habría reportado `schema` en vez de `duracionValida` (se resolvió quitando el múltiplo de 15 del esquema); y "horario propio del empleado" admitía dos lecturas (se implementó la misma en el backend y en `aPIM`: el empleado con horario propio solo atiende lo que lista). Esa última decisión no estaba en el diseño inicial (RD-02 no la aclaraba); quedó documentada en `docs/04-dsl.md` §4.6.
 - **Apilar PR cobró un precio.** El trabajo se hizo en cadenas de ramas (cada tarea sobre la anterior), y juntarlo exigió 25 fusiones con tres conflictos manuales. Con ramas cortas desde `main` habría sido mucho más sencillo.
 - **Las palabras clave de GitHub son en inglés.** "Cierra #N" no cerró ningún issue; hubo que cerrarlos a mano. En adelante, "Closes #N".
 
@@ -86,7 +86,7 @@ El resto del código no sabe qué es una barbería. Los dos defectos no afectan 
 **Cerrar lo que quedó a medias**
 - Quitar el negocio por defecto de `App.jsx` y el respaldo de `PanelLayout.jsx` (11.4).
 
-**Lo que `PROYECTO.md` declaró fuera del alcance** (§0): notificaciones (correo, SMS, WhatsApp), pagos o anticipos, varias sucursales por negocio, registro e historial de clientes, citas recurrentes, listas de espera y días festivos, app nativa (el PSM Móvil es la misma app React) y más de una zona horaria.
+**Lo que se declaró fuera del alcance** (`docs/01-cim.md` §1.1.2): notificaciones (correo, SMS, WhatsApp), pagos o anticipos, varias sucursales por negocio, registro e historial de clientes, citas recurrentes, listas de espera y días festivos, app nativa (el PSM Móvil es la misma app React) y más de una zona horaria.
 
 **Mejoras a la parte de MDD**
 - **Un generador M2T** que exporte la página de un negocio como sitio estático, recorriendo el mismo PSM (`docs/07-interprete.md` §7.3): cambiaría solo el último eslabón de la cadena.
@@ -106,8 +106,8 @@ El resto del código no sabe qué es una barbería. Los dos defectos no afectan 
 
 ---
 
-## 11.8 Pendiente de la entrega
+## 11.8 Limitaciones de la entrega
 
-- **Issue #2:** redibujar los árboles de tareas en CTTE (o en la herramienta que pida el profesor) y la revisión del modelo de tareas por el Dev B.
-- **Issue #25:** la prueba de usabilidad.
-- **Decisiones abiertas de `PROYECTO.md` §14** que dependen del profesor: nombre definitivo del proyecto, formato de entrega de la documentación (PDF, Word o wiki) y herramienta de diagramas.
+- **Modelo de tareas:** los árboles T1–T3 están en notación CTT, pero dibujados con un generador propio (`docs/entrega/generar_diagramas.py`), no en CTTE; tampoco tuvieron una revisión externa.
+- **Usabilidad:** la prueba con compañeros no se aplicó (§10.2).
+- **Mediciones:** Lighthouse, el rendimiento y el recorrido con teclado se midieron contra el mock de la API (§10.7, problema 11).

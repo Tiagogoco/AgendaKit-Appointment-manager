@@ -32,6 +32,10 @@ Cada regla produce un nodo C4 `{ componente, id, props, hijos }`: conserva el `i
 
 ## 6.2 Reglas de transformación
 
+![Reglas R1 a R12: cada interactor PIM y su componente en Web y en Móvil](diagramas/transformacion-psm.svg)
+
+*Fuente: `docs/entrega/generar_diagramas.py`. Verde: transformar; gris: conservar; naranja punteado: reemplazar (rediseño).*
+
 | # | Interactor PIM | PSM Web | PSM Móvil | Decisión | Estado |
 |---|---|---|---|---|---|
 | R1 | `Flujo` | `StepperHorizontal`: stepper horizontal con todos los pasos visibles | `FlujoPorPantallas`: un paso por pantalla + barra de progreso + "‹ Atrás" | Transformar | Implementada (B-04, B-05) |

@@ -6,6 +6,10 @@ AgendaKit no genera archivos de código a partir del modelo (M2T). **Interpreta*
 
 ## 7.1 La cadena completa
 
+![Cadena del intérprete: del modelo guardado a la pantalla, y de regreso con cada elección](diagramas/cadena-interprete.svg)
+
+*Fuente: `diagramas/cadena-interprete.mmd`. Las flechas punteadas son los eventos que vuelven a ejecutar la cadena.*
+
 ```
 modelo.json ──validarModelo──▶ ModeloNegocio válido          (A-04, C2)
      ──aPIM(modelo, contexto)──▶ PIM_UI                       (T_PIM, C3)

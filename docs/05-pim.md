@@ -8,6 +8,10 @@ El PIM (*Platform Independent Model*) de la interfaz dice **qué** tiene que hac
 
 AgendaKit sigue los cuatro niveles del marco Camaleón (*Cameleon Reference Framework*). Cada nivel se obtiene del anterior con una transformación:
 
+![Niveles del marco Camaleón en AgendaKit](diagramas/camaleon-niveles.svg)
+
+*Fuente: `diagramas/camaleon-niveles.mmd`*
+
 | Nivel Camaleón | En AgendaKit | Artefacto | Cómo se obtiene |
 |---|---|---|---|
 | Tareas y conceptos | Modelo de tareas T1–T3 (`docs/03-tareas.md`) y modelo de negocio (`docs/04-dsl.md`) | `modelo.json` (C1) | Lo escribe el dueño en el editor |
@@ -62,6 +66,14 @@ El tercer parámetro opcional fija el instante de referencia (por omisión, la h
 | — (fijo) | `Formulario` con 3 `Campo` | `cliente.nombre` (texto, obligatorio, 100), `cliente.telefono` (teléfono, obligatorio, 10), `cliente.email` (email, opcional, 120) |
 | `contexto` | `Resumen.items` | Lo que ya se eligió, en orden: servicio, empleado, fecha, **hora** (de `inicio`) y los datos del cliente que se hayan capturado (**nombre**, **teléfono**, **correo**) |
 | `contexto` | `Paso.completo` | Servicio: hay un servicio válido. Empleado: hay un empleado que lo ofrece o "cualquiera". Horario: hay un `inicio` **en la fecha elegida**. Tus datos: hay nombre y teléfono (el correo es opcional). Confirmar: siempre `false` (ver §5.6) |
+
+### PIM del flujo de reservación
+
+El diagrama muestra el árbol de interactores que produce `aPIM` y de qué parte del modelo sale cada uno. El paso Empleado tiene borde punteado porque solo existe si `reglas.permitirElegirEmpleado` es `true`.
+
+![PIM del flujo de reservación](diagramas/pim-reservacion.svg)
+
+*Fuente: `diagramas/pim-reservacion.mmd`*
 
 ### PIM real que genera `aPIM`
 

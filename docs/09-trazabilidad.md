@@ -4,11 +4,15 @@
 
 La matriz responde, para cada requisito: **¿en qué elemento del modelo vive, qué código lo implementa y qué prueba lo comprueba?** Las rutas son relativas a la raíz del repositorio.
 
+![Cadena de trazabilidad: requisito, elemento del modelo, implementación y prueba](diagramas/trazabilidad-cadena.svg)
+
+*Fuente: `diagramas/trazabilidad-cadena.mmd`*
+
 **Convenciones**
 
-- Todas las rutas existen en el repositorio y se comprobaron con un script al escribir este documento (las del Dev B ya no son "previstas": las tareas B-01 a B-12 están fusionadas).
+- Todas las rutas existen en el repositorio y se comprobaron con un script al escribir este documento.
 - Los nombres de las pruebas citadas entre comillas existen tal cual en los archivos.
-- Las filas de RF-04 a RF-08 y de RNF-02, RNF-03 y RNF-05 **no estaban en la tabla de `PROYECTO.md` §9**; se agregaron aquí porque la tarea A-12 pide que cada RF y RNF aparezca en la matriz.
+- Cada RF y cada RNF del CIM tiene su fila; las reglas del dominio están en §1.3.
 
 ---
 
@@ -121,10 +125,10 @@ Lo que cada caso comprueba **fuera de la API**: a nivel del PIM (pruebas de `aPI
 
 ---
 
-## 4. Pendiente para completar el documento
+## 4. Limitaciones conocidas
 
-- [ ] **Evidencia en pantalla dedicada** para PV-01, PV-02, PV-03 y PV-10 (hoy solo hay evidencia a nivel del PIM y por la consistencia de T1). Va en `docs/10-validacion.md`.
-- [ ] **Prueba de usabilidad** con 3 a 5 compañeros (`docs/10-validacion.md` §10.2): no se puede simular y sigue pendiente (issue #25).
-- [ ] **Repetir las mediciones con la API real.** Lighthouse, rendimiento y el recorrido con teclado se hicieron con el mock (`docs/10-validacion.md` §10.7, problema 11); desde entonces ya existen los endpoints de A-08 a A-11.
-- [ ] **Pruebas automáticas del frontend:** hoy cubren solo lógica pura con `node:test` (flujo, validación, rutas del editor, citas, color y foco). El login, el panel y el editor se verificaron en el navegador, sin pruebas automáticas de componentes.
-- [ ] Mantener esta matriz al día cuando se agreguen o muevan archivos.
+- **Evidencia en pantalla de PV-01, PV-02, PV-03 y PV-10.** Estos casos se comprueban con pruebas automáticas y a nivel del PIM (`docs/05-pim.md` §5.3), y en pantalla a través de la consistencia de T1 (`docs/10-validacion.md` §10.4); no tienen una captura dedicada.
+- **Prueba de usabilidad con 3 a 5 compañeros** (`docs/10-validacion.md` §10.2): el protocolo está listo, pero no se aplicó antes de la entrega.
+- **Mediciones contra el mock.** Lighthouse, el rendimiento y el recorrido con teclado se hicieron con el mock de la API (`docs/10-validacion.md` §10.7, problema 11). Los endpoints reales (A-08 a A-11) ya existen y el frontend funciona con ellos, pero las mediciones no se repitieron.
+- **Pruebas automáticas del frontend.** Cubren solo lógica pura con `node:test` (flujo, validación, rutas del editor, citas, color y foco). El login, el panel y el editor se verificaron en el navegador, sin pruebas automáticas de componentes.
+- La matriz se mantiene a mano: hay que actualizarla cuando se agreguen o muevan archivos.

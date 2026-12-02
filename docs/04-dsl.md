@@ -74,7 +74,7 @@ Rangos de los atributos numéricos y de texto (de C1):
 
 ### 1.4 Decisiones de implementación del esquema
 
-Puntos en los que el esquema concreta algo que `PROYECTO.md` y C1 dejan abierto:
+Puntos en los que el esquema concreta algo que el diseño inicial y C1 dejaban abierto:
 
 | Decisión | Detalle | Estado |
 |---|---|---|
@@ -282,8 +282,8 @@ Las filas de `anticipacionMinHoras`, `diasMaxAdelanto` y `mensajeBienvenida` amp
 
 ---
 
-## 6. Puntos abiertos
+## 6. Puntos abiertos y decisiones tomadas
 
 - **Duplicación esquema y restricciones.** `precioNoNegativo`, `intervaloValido` y `adelantoValido` (y la parte `> 0` de `duracionValida`) las rechaza antes el esquema. Hay que decidir si se quitan del esquema, como se hizo con el múltiplo de 15, o se dejan como están.
 - **`descripcion`, `horario` requerido e ids de slug.** Ver la tabla de §1.4: se acuerdan con el Dev B y, los que cambien el contrato, pasan por el proceso de `CONTRIBUTING.md`.
-- **"Horario propio" del empleado.** `PROYECTO.md` RD-02 y §11.4 no aclaran si el horario propio reemplaza al general solo en los días que lista o por completo: si Ana solo declara el sábado, ¿trabaja los martes con el horario general o no trabaja? Lo decide A-07 con el Dev B; esta sección de semántica se actualiza después.
+- **"Horario propio" del empleado (resuelto en A-07).** Si un empleado declara al menos un bloque de horario, su horario **reemplaza por completo** al general; si no declara ninguno, trabaja con el general (`backend/src/servicios/disponibilidad.js`, y lo mismo hace `aPIM` al calcular `diasHabiles`). Si Ana solo declara el sábado, no trabaja los martes.

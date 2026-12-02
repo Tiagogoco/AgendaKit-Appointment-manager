@@ -35,18 +35,13 @@
   flex: 1;
 }
 
+/* Edición y vista previa apiladas: la edición usa todo el ancho y la vista previa va debajo. */
 .editor-zonas {
-  display: grid;
-  grid-template-columns: minmax(320px, 1fr) auto;
-  gap: 24px;
-  align-items: start;
+  display: block;
 }
 
-@media (max-width: 1279.98px) {
-  /* minmax(0, …): la vista previa no puede ensanchar la página; sus marcos se desplazan dentro. */
-  .editor-zonas {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.editor-zonas > .vista-previa {
+  margin-top: 32px;
 }
 
 .editor-edicion,

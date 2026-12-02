@@ -1,0 +1,22 @@
+flowchart TB
+    N1["<b>Tareas y conceptos</b><br/>Modelo de tareas T1–T3<br/>Modelo de negocio · modelo.json (C1)"]
+    N2["<b>UI abstracta · PIM</b><br/>Árbol de interactores abstractos<br/>Nodo PIM (C3)"]
+    N3W["<b>UI concreta · PSM Web</b><br/>StepperHorizontal, RejillaTarjetas,<br/>CalendarioMensual… (C4)"]
+    N3M["<b>UI concreta · PSM Móvil</b><br/>FlujoPorPantallas, ListaVertical,<br/>TiraDias… (C4)"]
+    N4["<b>UI final</b><br/>Componentes React en el navegador (DOM)"]
+    E(["Dueño en el editor"]) -->|"escribe y valida<br/>validarModelo"| N1
+    N1 -->|"T_PIM · aPIM(modelo, contexto)"| N2
+    N2 -->|"T_Web · aPSM(pim, 'web')"| N3W
+    N2 -->|"T_Movil · aPSM(pim, 'movil')"| N3M
+    N3W -->|"Renderer + catálogo Web"| N4
+    N3M -->|"Renderer + catálogo Móvil"| N4
+    classDef modelo fill:#F3F4F6,stroke:#4B5563,color:#111827
+    classDef pim fill:#E0F2FE,stroke:#0369A1,color:#0C4A6E
+    classDef psm fill:#DCFCE7,stroke:#15803D,color:#14532D
+    classDef final fill:#FEF3C7,stroke:#B45309,color:#78350F
+    class N1 modelo
+    class N2 pim
+    class N3W,N3M psm
+    class N4 final
+    classDef actor fill:#FFFFFF,stroke:#4B5563,color:#111827
+    class E actor

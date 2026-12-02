@@ -137,7 +137,7 @@ Salen de los límites de `PROYECTO.md` §0 y de las decisiones del contrato C1:
 - El cliente no tiene cuenta: se identifica solo por los datos que captura en la cita.
 - Un dueño administra exactamente un negocio, y el negocio se identifica por un `slug` que aparece en la URL (`/n/:slug`).
 - Una sola zona horaria: `America/Mexico_City`.
-- La confirmación de una cita es manual por el dueño (decisión abierta en `PROYECTO.md` §14).
+- La confirmación de una cita es manual: la hace el dueño desde el panel (`docs/08-interaccion.md` §8.1).
 - Solo las citas `pendiente` y `confirmada` ocupan horario (`PROYECTO.md` §8.1).
 
 ---

@@ -7,3 +7,6 @@ coverage/
 *.log
 npm-debug.log*
 .DS_Store
+
+# Archivos intermedios del armado de los PDF
+docs/entrega/.construccion/

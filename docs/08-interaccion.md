@@ -30,7 +30,7 @@ El estado se comunica con **texto e ícono**, no solo con color (RNF-03).
 
 ![Diagrama de estados de la reservación](diagramas/estados-reservacion.svg)
 
-Respecto a §8.2 se agrega una transición: un dato inválido se detecta **en el navegador**, antes de enviar, con las mismas reglas que el backend (`render/validacion.js`). Así el `422` del servidor queda solo para lo que el navegador no puede saber.
+Respecto al diseño inicial de esta interacción se agrega una transición: un dato inválido se detecta **en el navegador**, antes de enviar, con las mismas reglas que el backend (`render/validacion.js`). Así el `422` del servidor queda solo para lo que el navegador no puede saber.
 
 | Situación | Respuesta del sistema | Estado resultante | Qué se conserva | Web | Móvil |
 |---|---|---|---|---|---|

@@ -1,0 +1,27 @@
+flowchart LR
+    F["<b>Flujo</b><br/>Reservar"]
+    P1["<b>Paso</b><br/>Servicio"]
+    P2["<b>Paso</b><br/>Empleado<br/><i>solo si permitirElegirEmpleado</i>"]
+    P3["<b>Paso</b><br/>Horario"]
+    P4["<b>Paso</b><br/>Tus datos"]
+    P5["<b>Paso</b><br/>Confirmar"]
+    M["<b>Mensaje</b><br/>Cita registrada"]
+    F --> P1 & P2 & P3 & P4 & P5 & M
+    P1 --> S1("<b>SeleccionUnica</b><br/>¿Qué servicio quieres?<br/><i>servicios[]</i>")
+    P2 --> S2("<b>SeleccionUnica</b><br/>¿Quién te atiende?<br/><i>empleados que ofrecen el servicio<br/>+ Cualquiera disponible</i>")
+    P3 --> S3("<b>SeleccionFecha</b><br/>¿Qué día?<br/><i>min, max, diasHabiles</i>")
+    P3 --> S4("<b>SeleccionHorario</b><br/>¿A qué hora?<br/><i>origen: api-disponibilidad</i>")
+    P4 --> FO("<b>Formulario</b><br/>Tus datos")
+    FO --> C1("<b>Campo</b> Nombre")
+    FO --> C2("<b>Campo</b> Teléfono")
+    FO --> C3("<b>Campo</b> Correo (opcional)")
+    P5 --> R("<b>Resumen</b><br/>Resumen de tu cita")
+    P5 --> A("<b>Accion</b><br/>Confirmar cita · primaria")
+    classDef contenedor fill:#F3F4F6,stroke:#4B5563,color:#111827
+    classDef opcional fill:#F3F4F6,stroke:#4B5563,color:#111827,stroke-dasharray:5 4
+    classDef interactor fill:#E0F2FE,stroke:#0369A1,color:#0C4A6E
+    classDef salida fill:#FEF3C7,stroke:#B45309,color:#78350F
+    class F,P1,P3,P4,P5 contenedor
+    class P2 opcional
+    class S1,S2,S3,S4,FO,C1,C2,C3,R,A interactor
+    class M salida

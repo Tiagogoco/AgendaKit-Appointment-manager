@@ -4,13 +4,13 @@
 
 El modelo de tareas describe **qué necesita lograr cada usuario**, sin decir con qué componentes. Es más estable que la interfaz: es la referencia con la que `PROYECTO.md` §10 comprueba que la versión Web y la Móvil permiten completar las mismas tareas.
 
-> **Pendiente:** estos árboles están dibujados en Mermaid, no en CTTE (ConcurTaskTrees). CTTE es una herramienta de escritorio y todavía no se han dibujado ahí. Falta decidir si el profesor exige CTTE, Enterprise Architect o EMF (`PROYECTO.md` §14). Hasta entonces, los `.mmd` y los árboles de texto de este documento son la fuente.
+> Los árboles están dibujados en **notación CTT** (ConcurTaskTrees): un ícono por categoría de tarea y los operadores temporales sobre la línea que une a las subtareas hermanas, como los presenta CTTE. Se generan con `docs/entrega/generar_diagramas.py` en lugar de con la herramienta de escritorio CTTE; el árbol de texto de cada sección es la misma información.
 
 ---
 
 ## 1. Notación
 
-Se usa la notación de `PROYECTO.md` §3, tomada de CTT:
+Se usan los operadores temporales de CTT:
 
 | Símbolo | Operador | Significado |
 |---|---|---|
@@ -21,13 +21,13 @@ Se usa la notación de `PROYECTO.md` §3, tomada de CTT:
 
 En los diagramas:
 
-| Forma | Tipo de tarea |
+| Ícono | Categoría CTT |
 |---|---|
-| Rectángulo gris | Tarea abstracta (se descompone en subtareas) |
-| Rectángulo redondeado azul | Interacción del usuario |
-| Hexágono amarillo | Tarea del sistema |
+| Nube gris | Tarea abstracta: se descompone en subtareas |
+| Pantalla con una persona (azul) | Tarea de interacción: el usuario actúa sobre el sistema |
+| Pantalla con un engrane (naranja) | Tarea de aplicación: la realiza el sistema |
 
-Los operadores están en la arista que une cada subtarea con su hermana anterior. En un grupo de subtareas, la primera no lleva operador; cada una de las siguientes lleva el operador que la enlaza con la que está antes.
+Las subtareas hermanas cuelgan de una misma línea horizontal; el operador que las enlaza está escrito sobre esa línea, entre una y otra. Una tarea opcional va entre corchetes (`[Elegir empleado]`) y una iterativa lleva un asterisco (`Atender cita *`).
 
 ---
 
@@ -35,9 +35,9 @@ Los operadores están en la arista que une cada subtarea con su hermana anterior
 
 **Requisitos que cubre:** RF-01, RF-02, RF-03, RF-04, RF-11.
 
-![Árbol de tareas T1](diagramas/t1-reservar-cita.svg)
+![Árbol de tareas T1 en notación CTT](diagramas/t1-reservar-cita-ctt.svg)
 
-*Fuente: [`diagramas/t1-reservar-cita.mmd`](diagramas/t1-reservar-cita.mmd)*
+*Fuente: `docs/entrega/generar_diagramas.py` (versión anterior en Mermaid: `diagramas/t1-reservar-cita.mmd`).*
 
 ```
 Reservar cita
@@ -69,9 +69,9 @@ Reservar cita
 
 **Requisitos que cubre:** RF-05, RF-06, RF-07.
 
-![Árbol de tareas T2](diagramas/t2-gestionar-citas.svg)
+![Árbol de tareas T2 en notación CTT](diagramas/t2-gestionar-citas-ctt.svg)
 
-*Fuente: [`diagramas/t2-gestionar-citas.mmd`](diagramas/t2-gestionar-citas.mmd)*
+*Fuente: `docs/entrega/generar_diagramas.py` (versión anterior en Mermaid: `diagramas/t2-gestionar-citas.mmd`).*
 
 ```
 Gestionar citas
@@ -95,9 +95,9 @@ Las acciones disponibles dependen del estado de la cita (`PROYECTO.md` §8.1): `
 
 **Requisitos que cubre:** RF-08, RF-09, RF-10.
 
-![Árbol de tareas T3](diagramas/t3-configurar-negocio.svg)
+![Árbol de tareas T3 en notación CTT](diagramas/t3-configurar-negocio-ctt.svg)
 
-*Fuente: [`diagramas/t3-configurar-negocio.mmd`](diagramas/t3-configurar-negocio.mmd)*
+*Fuente: `docs/entrega/generar_diagramas.py` (versión anterior en Mermaid: `diagramas/t3-configurar-negocio.mmd`).*
 
 ```
 Configurar negocio
@@ -118,21 +118,19 @@ Configurar negocio
 
 ---
 
-## 5. Uso en la validación (`PROYECTO.md` §10)
+## 5. Uso en la validación
 
-La tabla de consistencia de §10.2 compara estos árboles en las dos plataformas. La plantilla se llena en la tarea B-12 (Dev B):
+La tabla de consistencia de `docs/10-validacion.md` §10.4 recorre estos árboles en las dos plataformas. Resumen del resultado:
 
 | Tarea | ¿Se completa en Web (1440 px)? | ¿Se completa en Móvil (360 px)? | Pasos en Web | Pasos en Móvil |
 |---|---|---|---|---|
-| T1 — Reservar cita | por llenar | por llenar | por llenar | por llenar |
-| T2 — Gestionar citas | por llenar | por llenar | por llenar | por llenar |
-| T3 — Configurar negocio | por llenar | por llenar | por llenar | por llenar |
+| T1 — Reservar cita | Sí | Sí | 5 (4 sin el paso Empleado) | 5 (4 sin el paso Empleado) |
+| T2 — Gestionar citas | Sí | Sí | Iniciar sesión → vista → 1 acción por cita | Iniciar sesión → vista → 1 acción por cita |
+| T3 — Configurar negocio | Sí | Sí | Editar → Validar → Vista previa → Publicar | Editar → Validar → Vista previa → Publicar |
 
 El número de pasos de T1 también comprueba RNF-02 (5 pasos o menos).
 
----
+## 6. Limitaciones de este documento
 
-## 6. Pendientes de este documento
-
-- [ ] Redibujar T1, T2 y T3 en CTTE, o en la herramienta que pida el profesor, y guardar el archivo fuente en `docs/diagramas/` (`.cttx` u otro).
-- [ ] Revisión del modelo de tareas por el Dev B, que lo usa en §10.
+- Los árboles no se dibujaron en la herramienta CTTE, sino con un generador propio que reproduce su notación. No hay archivo `.cttx` que abrir en CTTE.
+- La revisión del modelo de tareas la hizo el mismo equipo que lo usa en la validación (`docs/10-validacion.md` §10.4); no hubo una revisión externa.

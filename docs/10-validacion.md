@@ -1,15 +1,15 @@
 # 10. Plan de validación y resultados
 
-> Amplía `PROYECTO.md` §10. Evidencia cruda en [`docs/validacion/`](validacion/). Las mediciones se hicieron el 28 de noviembre de 2026 sobre el **build de producción** del frontend (`vite build` + `vite preview`), **con el mock de la API** (`VITE_USAR_MOCK=true`), porque los endpoints reales (A-08 a A-11) todavía no existen. Navegador: Chrome 156; Lighthouse 13.6.
+> Amplía `PROYECTO.md` §10. Evidencia cruda en [`docs/validacion/`](validacion/). Las mediciones se hicieron el 28 de noviembre de 2026 sobre el **build de producción** del frontend (`vite build` + `vite preview`), **con el mock de la API** (`VITE_USAR_MOCK=true`), porque al momento de medir los endpoints reales (A-08 a A-11) todavía no existían. Navegador: Chrome 156; Lighthouse 13.6.
 
-"Compilar no es validar." Este documento junta la evidencia de las seis dimensiones de §10.2 y de los casos del Dev B (PV-08 y PV-09). Los casos PV-01 a PV-07 y PV-10 los documenta el Dev A en A-12.
+"Compilar no es validar." Este documento junta la evidencia de las seis dimensiones de §10.2 y de los casos del Dev B (PV-08 y PV-09). Los resultados de PV-01 a PV-07 y PV-10 están en `docs/09-trazabilidad.md` §3.
 
 ## Resumen
 
 | Dimensión | Resultado | Estado |
 |---|---|---|
 | Funcional (PV-08, PV-09) | Las dos pasan | ✓ |
-| Usabilidad | Protocolo listo; **falta aplicarlo con 3–5 compañeros** | Pendiente |
+| Usabilidad | Protocolo diseñado; **no se aplicó** con los 3–5 compañeros | No aplicado |
 | Accesibilidad | Lighthouse **100** en los 26 estados de T1–T3 (Web y Móvil); T1 y T2 completos solo con teclado | ✓ |
 | Consistencia | T1, T2 y T3 se completan en Web y en Móvil; T1 con el mismo número de pasos | ✓ |
 | Rendimiento | LCP ≤ 1.74 s en 4G lento simulado (meta: < 2 s) | ✓ |
@@ -22,9 +22,9 @@
 | PV-08 | Cambiar el color primario | En el editor, el código del color cambia a `#0F766E`: `--color-primario` cambia en los dos marcos de la vista previa en el mismo cambio; tras publicar, también en `/n/barberia-el-filo` | **Pasa**. Captura: `editor-valido.png` (§8.3) |
 | PV-09 | Completar T1 en 360 px y en 1440 px | Recorrido completo en las dos plataformas: con el ratón (PRs #40 y #41) y **solo con teclado** (abajo) | **Pasa**: 5 pasos en las dos (4 sin paso Empleado) |
 
-## 10.2 Usabilidad (pendiente)
+## 10.2 Usabilidad (protocolo no aplicado)
 
-No se puede automatizar: requiere a 3–5 compañeros reales. El protocolo queda listo para aplicarse.
+No se puede automatizar: requiere a 3–5 compañeros reales. El protocolo está diseñado, pero no se aplicó antes de la entrega; por eso esta sección no tiene resultados.
 
 **Protocolo**
 
@@ -33,13 +33,7 @@ No se puede automatizar: requiere a 3–5 compañeros reales. El protocolo queda
 3. Medir el tiempo desde que se abre la página hasta el mensaje "Tu cita quedó registrada", y anotar los errores: toques en el lugar equivocado, regresos con "Atrás" y mensajes de error vistos.
 4. Al final, una pregunta: "¿Qué fue lo más confuso?".
 
-**Resultados** (por llenar)
-
-| Participante | Plataforma | Tiempo | Errores | Comentario |
-|---|---|---|---|---|
-| P1 | | | | |
-| P2 | | | | |
-| P3 | | | | |
+**Resultados:** no hay; la prueba no se aplicó (ver §10.7, problema 10).
 
 ## 10.3 Accesibilidad
 
@@ -149,6 +143,6 @@ Revisión con la lista de "qué cambia en una migración":
 | 7 | ESLint revisaba `frontend/dist` después de un build (cientos de errores falsos) | Al correr `npx eslint .` tras el build | Corregido (`**/dist/**`) |
 | 8 | Los mensajes de error de esquema nombran el campo con su ruta técnica (`"presentacion.colorPrimario" debe ser…`) | Revisión de mensajes (RNF-05) | **Anotado**: es de A-04; comentado en #31 |
 | 9 | Sin prueba con lector de pantalla real | — | **Trabajo futuro** |
-| 10 | Prueba de usabilidad con compañeros | — | **Pendiente** (protocolo en §10.2) |
-| 11 | Todo se midió contra el mock; falta repetir contra la API real | — | **Pendiente** de A-08 a A-11 |
+| 10 | Prueba de usabilidad con compañeros | — | **No realizada** (protocolo en §10.2) |
+| 11 | Todo se midió contra el mock; falta repetir contra la API real | — | **No repetida** (la API real ya existe) |
 | 12 | El paquete JS incluye `ajv` también en la página pública | Revisión del build | **Trabajo futuro** (cumple la meta igual) |
